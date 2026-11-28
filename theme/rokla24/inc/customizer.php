@@ -157,7 +157,7 @@ function rk_customizer_map() {
 		$m['rk_nums'][1][ "num_{$i}_value" ] = array( 'text', "Цифра {$i}" );
 		$m['rk_nums'][1][ "num_{$i}_label" ] = array( 'textarea', "Цифра {$i}: підпис" );
 	}
-	return $m;
+	return apply_filters( 'rk_extra_customizer', $m );
 }
 
 add_action( 'customize_register', function ( $wp_customize ) {

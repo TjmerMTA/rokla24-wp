@@ -24,10 +24,10 @@
     preferredVersions: { php: '8.3', wp: 'latest' },
     features: { networking: true },
     login: true,
-    siteOptions: { blogname: "ROKLA24", blogdescription: "Складська техніка та рішення для складу", timezone_string: 'Europe/Kyiv' },
+    siteOptions: { blogname: "ROKLA24", blogdescription: "Складська техніка та рішення для складу", timezone_string: 'Europe/Kyiv', permalink_structure: '/%postname%/' },
     steps: [
       { step: 'setSiteLanguage', language: 'uk' },
-      { step: 'installTheme', themeData: { resource: 'url', url: here + 'rokla24.zip?v=2' }, options: { activate: true } }
+      { step: 'installTheme', themeData: { resource: 'url', url: here + 'rokla24.zip?v=3' }, options: { activate: true } }
     ]
   };
   document.getElementById('wp').src =

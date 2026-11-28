@@ -1,0 +1,34 @@
+/* ROKLA24 product editor */
+#rk_item_box .inside{margin:0;padding:0}
+.rk-tabs{display:flex;flex-wrap:wrap;gap:2px;background:#f0f0f1;border-bottom:1px solid #dcdcde;padding:8px 8px 0}
+.rk-tabs button{border:1px solid transparent;border-bottom:0;background:none;padding:9px 14px;font-size:13px;font-weight:600;color:#50575e;cursor:pointer;border-radius:4px 4px 0 0}
+.rk-tabs button.on{background:#fff;border-color:#dcdcde;color:#d63638;margin-bottom:-1px}
+.rk-pane{display:none;padding:14px 16px 6px}
+.rk-pane.on{display:block}
+.rk-row{margin:0 0 14px}
+.rk-row>label,.rk-pane h4{display:block;font-weight:600;margin:0 0 6px}
+.rk-row input[type=text],.rk-row select,.rk-row textarea{width:100%;max-width:100%}
+.rk-wide{width:100%}
+.rk-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+.rk-pair{display:grid;grid-template-columns:28px 1fr 28px 1fr;gap:6px;align-items:start;margin-bottom:6px}
+.rk-pair textarea,.rk-pair input{width:100%}
+.rk-pair code{font-size:12px;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-l{font-size:11px;font-weight:700;color:#fff;background:#8c8f94;border-radius:3px;text-align:center;padding:3px 0;margin-top:5px}
+.rk-rep{margin-top:4px}
+.rk-rep td,.rk-rep th{padding:4px 5px;vertical-align:top}
+.rk-rep th{font-weight:600}
+.rk-rep input,.rk-rep textarea{width:100%}
+.rk-drag{cursor:move;color:#a7aaad;width:14px;text-align:center;padding-top:9px!important;user-select:none}
+.rk-rep tbody tr:nth-child(even){background:#f6f7f7}
+.rk-del{color:#b32d2e!important;font-size:16px;text-decoration:none;padding:6px 4px!important}
+.rk-count{color:#787c82;margin-left:6px}
+.rk-gal{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.rk-gal li{position:relative;width:110px;height:110px;margin:0;border:1px solid #dcdcde;border-radius:4px;background:#fff;cursor:move}
+.rk-gal li:first-child{border:2px solid #d63638}
+.rk-gal li:first-child::after{content:"Головне";position:absolute;left:4px;bottom:4px;background:#d63638;color:#fff;font-size:10px;padding:1px 5px;border-radius:2px}
+.rk-gal img{width:100%;height:100%;object-fit:contain}
+.rk-gal button{position:absolute;top:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:22px;padding:0;font-size:12px}
+.rk-x{right:3px}.rk-ed{right:28px}
+.rk-files li{display:grid;grid-template-columns:20px minmax(120px,200px) 1fr 1fr 24px;gap:8px;align-items:center;margin:0 0 6px}
+.rk-files code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:900px){.rk-grid3{grid-template-columns:1fr}.rk-pair{grid-template-columns:28px 1fr}.rk-files li{grid-template-columns:20px 1fr}}

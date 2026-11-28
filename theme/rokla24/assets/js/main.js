@@ -109,9 +109,15 @@
 
   // Call-back window
   var modal=$('#cbModal'), lastFocus=null;
-  function openModal(){ if(!modal) return; lastFocus=document.activeElement; closeDrawer(); closeAll(); modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); setTimeout(function(){ var f=modal.querySelector('input[name=name]'); if(f) f.focus(); },60); }
+  var mTitle=modal?modal.querySelector('h2'):null, mMsg=modal?modal.querySelector('input[name=msg]'):null, mT0=mTitle?mTitle.textContent:'', mM0=mMsg?mMsg.value:'';
+  function openModal(product){
+    if(!modal) return; lastFocus=document.activeElement; closeDrawer(); closeAll();
+    if(mTitle){ mTitle.textContent=product?((RK.lang==='ru'?'Заказать: ':'Замовити: ')+product):mT0; }
+    if(mMsg){ mMsg.value=product?((RK.lang==='ru'?'Заказ: ':'Замовлення: ')+product):mM0; }
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); setTimeout(function(){ var f=modal.querySelector('input[name=name]'); if(f) f.focus(); },60);
+  }
   function closeModal(){ if(modal&&modal.classList.contains('open')){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); if(lastFocus) lastFocus.focus(); } }
-  $$('[data-callback]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); openModal(); }); });
+  $$('[data-callback]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); openModal(b.dataset.product||''); }); });
   if(modal) $$('[data-mclose]',modal).forEach(function(x){x.addEventListener('click',closeModal)});
 
   // Forms → WordPress (admin «Заявки» + e-mail)
