@@ -188,7 +188,7 @@ endfor;
 
   <div class="clients">
     <div class="wrap">
-      <h2 class="line-title"><span><?php echo esc_html( rk_mod( 'clients_title' ) ); ?></span></h2>
+      <h2 class="title"><?php echo esc_html( rk_mod( 'clients_title' ) ); ?></h2>
       <div class="logos">
 <?php
 for ( $i = 1; $i <= 5; $i++ ) :
@@ -220,7 +220,7 @@ if ( $reviews ) :
 	?>
 <section class="reviews">
   <div class="wrap">
-    <h2 class="title caps"><?php echo esc_html( rk_mod( 'reviews_title' ) ); ?></h2>
+    <h2 class="title"><?php echo esc_html( rk_mod( 'reviews_title' ) ); ?></h2>
     <div class="car" data-car>
       <button class="arr prev" aria-label="<?php echo esc_attr( rk_t( 'Назад', 'Назад' ) ); ?>"><?php echo rk_icon( 'chevron-left' ); // phpcs:ignore ?></button>
       <div class="track">

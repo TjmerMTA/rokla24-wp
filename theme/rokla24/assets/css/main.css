@@ -407,3 +407,31 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 @media (min-width:960px){ .heli-text,.cat p,.why li,.svc-text{text-align:justify} }
+
+/* ---------- Client remarks 28.11: bigger section titles (as zeus-heli.com.ua), bigger tiles and category titles ---------- */
+.title,.title.caps{font:500 28px/1.2 var(--sans);text-transform:none;letter-spacing:0;color:#242424;margin-bottom:26px}
+.clients .title{margin-bottom:22px}
+.features{padding:40px 0 44px}
+.feat-grid{max-width:900px;gap:22px}
+.feat{gap:18px;padding:10px}
+.feat .fi{width:60px;height:60px}
+.feat b{font-size:18px;margin:4px 0 6px}
+.feat small{font-size:15px;line-height:1.45}
+.cat h3{font:500 20px/1.25 var(--sans);margin-bottom:12px}
+.cat p{font-size:15px;line-height:1.5;-webkit-line-clamp:3}
+.cat .more{font-size:14px}
+@media (min-width:960px){
+  .title,.title.caps{font-size:38px;line-height:1.18;margin-bottom:34px}
+  .features{padding:52px 0 56px}
+  .feat-grid{gap:34px 90px}
+  .feat .fi{width:68px;height:68px}
+  .feat b{font-size:20px}
+  .feat small{font-size:16px}
+  .cat h3{font-size:24px}
+}
+.h2{font:500 26px/1.2 var(--sans);color:#242424}
+@media (min-width:960px){ .h2{font-size:32px} }
+.heli-text,.why li,.svc-text{font-size:15px;line-height:1.6}
+.as-item span{font-size:15px}
+.rv{font-size:13px}
+.rv h3{font-size:13px}
