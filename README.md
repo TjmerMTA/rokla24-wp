@@ -9,5 +9,5 @@ Install on a real site: WordPress → Appearance → Themes → Add → Upload �
 All texts, links and pictures: Appearance → Customize → «ROKLA24: шапка, головна, підвал» (each text has UA and RU fields).
 New products and reviews: admin menus «Новинки» and «Відгуки». Form enquiries: «Заявки».
 
-Category pages (one template for every category): Товари → Категорії → a category → box «Сторінка категорії» (banner, advantages, blocks 1–3 with «after product №», SEO block and form, information blocks, FAQ, SEO fields, Russian address). Logos «Нам довіряють» are common: Товари → «Нам довіряють». A new category can copy all blocks from another one («Взяти блоки сторінки з категорії»).
+Category pages (one template for every category): Товари → Категорії → a category → box «Сторінка категорії» (banner, full-width blocks 1–3 with «after product №», SEO block and form, information blocks, FAQ, SEO fields, Russian address). Logos «Нам довіряють» are common: Товари → «Нам довіряють». A new category can copy all blocks from another one («Взяти блоки сторінки з категорії»).
 Pictures of the demo category were cut from the client's mockup with `tools/cut-category.py`.

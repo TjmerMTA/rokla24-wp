@@ -1,7 +1,7 @@
 <?php
 /**
- * Category page (mockup «Раздел Штабелеры»): banner, advantages, all products three in a row with blocks 1–3
- * between them, commercial SEO block with the form, «Нам довіряють», information blocks, FAQ.
+ * Category page (mockup «Раздел Штабелеры»): banner, all products (1 / 2 / 3 in a row) with full-width blocks 1–3
+ * between them, full-width commercial SEO block with the form, «Нам довіряють», information blocks, FAQ.
  * Every block comes from the category screen in the admin; an empty block is not shown.
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -42,10 +42,13 @@ foreach ( array( 'b1', 'b2', 'b3' ) as $k ) {
 	$blocks[ $after ][] = $k;
 }
 
-/** One horizontal block (1 — advantages, 2 — service, 3 — see also). */
+/**
+ * One horizontal block (1 — advantages, 2 — service, 3 — see also): a band across the whole screen on a grey
+ * background, the content inside the page width; the photo runs out to the left edge of the screen.
+ */
 $hblock = function ( $k ) use ( $d, $g, $img, $lines ) {
 	$pic = $img( $g( $k . '_img' ), 'medium_large' );
-	echo '<section class="hb hb-' . esc_attr( $k ) . '">';
+	echo '<section class="hb hb-' . esc_attr( $k ) . '"><div class="wrap hb-in">';
 	echo '<div class="hb-pic">' . ( $pic ? '<img src="' . esc_url( $pic ) . '" alt="' . esc_attr( rk_alt( (int) $g( $k . '_img' ), rk_tr( $d, $k . '_t' ) ) ) . '" loading="lazy">' : '' ) . '</div>';
 	if ( 'b1' === $k ) {
 		echo '<div class="hb-main"><h2 class="hb-t">' . esc_html( rk_tr( $d, 'b1_t' ) ) . '</h2><ul class="ticks">';
@@ -75,7 +78,18 @@ $hblock = function ( $k ) use ( $d, $g, $img, $lines ) {
 		}
 		echo '</div><button class="arr next" type="button" aria-label="' . esc_attr( rk_t( 'Далі', 'Далее' ) ) . '">' . rk_icon( 'chevron-right' ) . '</button></div></div>'; // phpcs:ignore
 	}
-	echo '</section>';
+	echo '</div></section>';
+};
+/** A full-width block breaks the product grid: close the grid, show the band, open the grid again. */
+$band = function ( $list ) use ( $hblock ) {
+	if ( ! $list ) {
+		return;
+	}
+	echo "    </div>\n  </div>\n";
+	foreach ( $list as $k ) {
+		$hblock( $k );
+	}
+	echo "  <div class=\"wrap\">\n    <div class=\"c-grid\">\n";
 };
 ?>
 <main class="cat-page">
@@ -90,16 +104,6 @@ if ( $hero || '' !== $ht ) :
 	<?php if ( '' !== rk_tr( $d, 'hero_btn' ) ) : ?><button class="btn-red c-hero-b" type="button" data-callback><?php echo esc_html( rk_tr( $d, 'hero_btn' ) ); ?></button><?php endif; ?>
     </div>
   </section>
-<?php endif; ?>
-
-<?php if ( ! empty( $d['feats'] ) ) : ?>
-  <div class="wrap">
-    <ul class="c-feats">
-	<?php foreach ( $d['feats'] as $f ) : ?>
-      <li><?php echo $f['ic'] ? rk_icon( $f['ic'] ) : ''; // phpcs:ignore ?><span><?php echo esc_html( rk_tr( $f, 't' ) ); ?><?php if ( '' !== rk_tr( $f, 'd' ) ) : ?><br><?php echo esc_html( rk_tr( $f, 'd' ) ); ?><?php endif; ?></span></li>
-	<?php endforeach; ?>
-    </ul>
-  </div>
 <?php endif; ?>
 
   <div class="wrap">
@@ -138,19 +142,16 @@ foreach ( $items as $i => $item ) :
         <a class="pc-more" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( rk_t( 'Детальніше', 'Подробнее' ) ); ?><?php echo rk_icon( 'chevron-right' ); // phpcs:ignore ?></a>
       </article>
 	<?php
-	foreach ( isset( $blocks[ $i + 1 ] ) ? $blocks[ $i + 1 ] : array() as $k ) {
-		$hblock( $k );
-	}
+	$band( isset( $blocks[ $i + 1 ] ) ? $blocks[ $i + 1 ] : array() );
 endforeach;
 if ( ! $items ) {
 	foreach ( $blocks as $list ) {
-		foreach ( $list as $k ) {
-			$hblock( $k );
-		}
+		$band( $list );
 	}
 }
 ?>
     </div>
+  </div>
 
 <?php
 $seo_t   = rk_tr( $d, 'seo_t' );
@@ -159,7 +160,8 @@ $form_on = '1' === $g( 'form_on', '1' );
 if ( '' !== $seo_t || '' !== $seo_x || $form_on ) :
 	$sp = $img( $g( 'seo_img' ), 'large' );
 	?>
-    <section class="c-buy<?php echo $form_on ? '' : ' no-form'; ?>">
+  <section class="c-buy-band">
+    <div class="wrap c-buy<?php echo $form_on ? '' : ' no-form'; ?>">
       <div class="c-buy-l">
 	<?php if ( '' !== $seo_t ) : ?><h2 class="c-buy-t"><?php echo esc_html( $seo_t ); ?></h2><?php endif; ?>
 	<?php if ( $sp || ! empty( $d['seo_pts'] ) ) : ?>
@@ -212,9 +214,9 @@ if ( '' !== $seo_t || '' !== $seo_x || $form_on ) :
         </form>
       </div>
 	<?php endif; ?>
-    </section>
+    </div>
+  </section>
 <?php endif; ?>
-  </div>
 
 <?php
 $logos = '1' === $g( 'trust_on', '1' ) ? rk_trust_logos() : array();
@@ -222,7 +224,7 @@ if ( $logos ) :
 	?>
   <section class="c-trust">
     <div class="wrap">
-      <h2 class="c-title c-center"><?php echo esc_html( rk_t( 'Нам довіряють', 'Нам доверяют' ) ); ?></h2>
+      <h2 class="title c-trust-t"><?php echo esc_html( rk_t( 'Нам довіряють', 'Нам доверяют' ) ); ?></h2>
       <div class="c-logos" data-logos>
         <div class="c-logos-track">
 	<?php

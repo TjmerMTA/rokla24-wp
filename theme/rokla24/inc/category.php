@@ -292,7 +292,7 @@ function rk_cat_options( $exclude = 0, $empty = '' ) {
 
 // New category: start from the blocks of another one.
 add_action( 'rk_cat_add_form_fields', function () {
-	echo '<div class="form-field"><label for="rk_copy_from">Взяти блоки сторінки з категорії</label>' . rk_sel( 'rk_copy_from', '', rk_cat_options( 0, '— порожня сторінка —' ) ) . '<p>Банер, переваги, блоки 1–3, форма, факти і питання скопіюються — потім їх можна змінити. SEO-поля не копіюються.</p></div>'; // phpcs:ignore
+	echo '<div class="form-field"><label for="rk_copy_from">Взяти блоки сторінки з категорії</label>' . rk_sel( 'rk_copy_from', '', rk_cat_options( 0, '— порожня сторінка —' ) ) . '<p>Банер, блоки 1–3, форма, факти і питання скопіюються — потім їх можна змінити. SEO-поля не копіюються.</p></div>'; // phpcs:ignore
 }, 20 );
 
 add_action( 'created_rk_cat', function ( $term_id ) {
@@ -319,7 +319,7 @@ add_action( 'rk_cat_edit_form', function ( $term ) {
 	echo '<div id="rk_cat_box" class="postbox rk-box"><h2 class="rk-box-h">Сторінка категорії</h2>';
 	echo '<p class="description rk-box-d">Усе, що видно на сторінці категорії. Порожній блок на сайті не показується. Українською — поле UA, російською — RU (порожньо — береться UA). ALT фото — кнопка «ALT» біля фото.</p>';
 	$tabs = array(
-		'top'   => 'Банер і переваги',
+		'top'   => 'Банер',
 		'b123'  => 'Блоки 1–3',
 		'seo4'  => 'SEO-блок і форма',
 		'facts' => 'Інформаційні блоки',
@@ -332,24 +332,11 @@ add_action( 'rk_cat_edit_form', function ( $term ) {
 	}
 	echo '</div>';
 
-	// Banner and advantages strip.
+	// Banner (the advantages strip under it was removed at the client's request, 30.11).
 	echo '<div class="rk-pane on" data-pane="top">';
 	echo '<div class="rk-row"><label>Фото банера (широке, ~1920×400)</label>' . rk_pick( 'rk[hero_img]', $g( 'hero_img' ) ) . '</div>'; // phpcs:ignore
 	rk_pair( 'Заголовок на банері', 'hero_t', $d );
 	rk_pair( 'Кнопка на банері (відкриває «Передзвоніть мені»; порожньо — без кнопки)', 'hero_btn', $d );
-	echo '<h4>Переваги під банером (до 5)</h4>';
-	rk_repeater(
-		'feats',
-		array(
-			'ic'   => array( 'Іконка', 'sel', $icons ),
-			't_uk' => array( 'Рядок 1 UA', 'in' ),
-			'd_uk' => array( 'Рядок 2 UA', 'in' ),
-			't_ru' => array( 'Рядок 1 RU', 'in' ),
-			'd_ru' => array( 'Рядок 2 RU', 'in' ),
-		),
-		$g( 'feats', array() ),
-		'+ Перевага'
-	);
 	echo '</div>';
 
 	// Blocks 1–3.
@@ -566,7 +553,6 @@ add_action( 'edited_rk_cat', function ( $term_id ) {
 		't_ru' => $txt,
 		'd_ru' => $txt,
 	);
-	$d['feats']   = array_slice( $rows( $v( 'feats' ), $pts ), 0, 5 );
 	$d['seo_pts'] = array_slice( $rows( $v( 'seo_pts' ), $pts ), 0, 4 );
 	$d['facts']   = $rows(
 		$v( 'facts' ),

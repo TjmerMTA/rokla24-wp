@@ -14,7 +14,10 @@ OUT = os.path.join(HERE, '..', 'theme', 'rokla24', 'assets', 'img')
 im = Image.open(SRC).convert('RGB')
 
 
-def save(name, box, width=None, white=(), fmt='JPEG', clean=False):
+def save(name, box, width=None, white=(), fmt='JPEG', clean=False, inset=0):
+    # inset: cut this many pixels off every side — removes the rounded corners of the mockup photos
+    # (the site has no rounded corners, client remarks 30.11).
+    box = (box[0] + inset, box[1] + inset, box[2] - inset, box[3] - inset)
     p = im.crop(box)
     if white:
         d = ImageDraw.Draw(p)
@@ -39,21 +42,21 @@ save('st-p2.jpg', (690, 945, 1050, 1300), white=[(0, 0, 135, 85)], clean=True)
 save('st-p3.jpg', (1200, 945, 1560, 1300), white=[(0, 0, 118, 85)], clean=True)
 
 # Block 1 (advantages): warehouse photo on the left.
-save('st-b1.jpg', (2, 2462, 452, 2745), width=700)
+save('st-b1.jpg', (2, 2462, 452, 2745), width=700, inset=10)
 # Block 2 (service): technician photo.
-save('st-b2.jpg', (2, 4392, 396, 4690), width=700)
+save('st-b2.jpg', (2, 4392, 396, 4690), width=700, inset=10)
 # Block 3 («Дивіться також»): photo on the left + category pictures.
-save('st-b3.jpg', (2272, 1845, 2612, 2160), width=700)
+save('st-b3.jpg', (2272, 1845, 2612, 2160), width=700, inset=10)
 save('st-c1.jpg', (2760, 1918, 3115, 2065), clean=True)
 save('st-c2.jpg', (3240, 1918, 3560, 2065), clean=True)
 save('st-c3.jpg', (3740, 1916, 4070, 2065), clean=True)
 # Block 4 (commercial SEO block): photo without the text (the text is HTML now).
-save('st-b4.jpg', (2830, 2385, 3195, 2630), width=900)
+save('st-b4.jpg', (2830, 2385, 3195, 2630), width=900, inset=10)
 # Facts blocks.
-save('st-f1.jpg', (3184, 3517, 3870, 3835), width=1000)
-save('st-f2.jpg', (2495, 3870, 3178, 4158), width=1000)
-save('st-f3.jpg', (3207, 4192, 3870, 4433), width=1000)
-save('st-f4.jpg', (2494, 4467, 3098, 4922), width=1000)
+save('st-f1.jpg', (3184, 3517, 3870, 3835), width=1000, inset=10)
+save('st-f2.jpg', (2495, 3870, 3178, 4158), width=1000, inset=10)
+save('st-f3.jpg', (3207, 4192, 3870, 4433), width=1000, inset=10)
+save('st-f4.jpg', (2494, 4467, 3098, 4922), width=1000, inset=10)
 # FAQ stacker.
 save('st-faq.jpg', (2570, 5052, 2915, 5312), clean=True)
 
