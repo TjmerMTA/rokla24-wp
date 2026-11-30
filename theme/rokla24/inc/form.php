@@ -28,6 +28,17 @@ function rk_handle_lead() {
 	$email = sanitize_email( $get( 'email', 150 ) );
 	$msg   = isset( $_POST['msg'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['msg'] ) ), 0, 3000 ) : '';
 	$page  = isset( $_POST['page'] ) ? esc_url_raw( wp_unslash( $_POST['page'] ) ) : '';
+	// Extra fields of the category form «Отримайте комерційну пропозицію».
+	$extra = array();
+	foreach ( array( 'subj' => 'Форма', 'cap' => 'Вантажопідйомність, кг', 'lift' => 'Висота підйому, мм' ) as $k => $label ) {
+		$v = $get( $k, 150 );
+		if ( '' !== $v ) {
+			$extra[] = $label . ': ' . $v;
+		}
+	}
+	if ( $extra ) {
+		$msg = implode( "\n", $extra ) . ( '' !== $msg ? "\n\n" . $msg : '' );
+	}
 	// phpcs:enable
 
 	$digits = preg_replace( '/\D/', '', $phone );

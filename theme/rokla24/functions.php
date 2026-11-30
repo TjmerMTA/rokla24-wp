@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RK_VER', '1.1.0' );
+define( 'RK_VER', '1.2.0' );
 define( 'RK_DIR', get_template_directory() );
 define( 'RK_URI', get_template_directory_uri() );
 
@@ -19,7 +19,9 @@ require RK_DIR . '/inc/form.php';
 require RK_DIR . '/inc/seed.php';
 require RK_DIR . '/inc/catalog.php';
 require RK_DIR . '/inc/item-admin.php';
+require RK_DIR . '/inc/category.php';
 require RK_DIR . '/inc/catalog-seed.php';
+require RK_DIR . '/inc/category-seed.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -38,9 +40,13 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'rk-main', RK_URI . '/assets/css/main.css', array( 'rk-fonts' ), RK_VER );
 	wp_enqueue_script( 'lucide', 'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js', array(), '0.460.0', true );
 	wp_enqueue_script( 'rk-main', RK_URI . '/assets/js/main.js', array( 'lucide' ), RK_VER, true );
-	if ( is_singular( 'rk_item' ) || is_tax( 'rk_cat' ) ) {
+	if ( is_singular( 'rk_item' ) ) {
 		wp_enqueue_style( 'rk-item', RK_URI . '/assets/css/item.css', array( 'rk-main' ), RK_VER );
 		wp_enqueue_script( 'rk-item', RK_URI . '/assets/js/item.js', array( 'rk-main' ), RK_VER, true );
+	}
+	if ( is_tax( 'rk_cat' ) ) {
+		wp_enqueue_style( 'rk-cat', RK_URI . '/assets/css/cat.css', array( 'rk-main' ), RK_VER );
+		wp_enqueue_script( 'rk-cat', RK_URI . '/assets/js/cat.js', array( 'rk-main' ), RK_VER, true );
 	}
 	wp_localize_script(
 		'rk-main',

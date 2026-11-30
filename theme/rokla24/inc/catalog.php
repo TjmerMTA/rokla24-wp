@@ -137,7 +137,7 @@ function rk_item_cat( $post_id ) {
 /** Category address in the current language. */
 function rk_cat_url( $term ) {
 	if ( 'ru' === rk_lang() && get_option( 'permalink_structure' ) ) {
-		return home_url( '/ru/katalog/' . $term->slug . '/' );
+		return home_url( '/ru/katalog/' . rk_cat_slug_ru( $term ) . '/' );
 	}
 	return rk_url( get_term_link( $term ) );
 }

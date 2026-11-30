@@ -58,8 +58,20 @@ function rk_repeater( $name, $cols, $rows, $add, $extra_btn = '' ) {
 	$row_html = function ( $i, $r ) use ( $name, $cols ) {
 		$h = '<tr class="rk-r"><td class="rk-drag" title="Перетягніть">⋮⋮</td>';
 		foreach ( $cols as $k => $c ) {
-			$v  = isset( $r[ $k ] ) ? $r[ $k ] : '';
-			$h .= '<td>' . ( 'ta' === $c[1] ? rk_ta( "rk[{$name}][{$i}][{$k}]", $v, $c[0], 2 ) : rk_in( "rk[{$name}][{$i}][{$k}]", $v, $c[0] ) ) . '</td>';
+			$v = isset( $r[ $k ] ) ? $r[ $k ] : '';
+			$n = "rk[{$name}][{$i}][{$k}]";
+			if ( 'img' === $c[1] ) {
+				$f = rk_pick( $n, $v );
+			} elseif ( 'sel' === $c[1] ) {
+				$f = rk_sel( $n, $v, $c[2] );
+			} elseif ( 'qt' === $c[1] ) {
+				$f = '<textarea class="rk-qt" name="' . esc_attr( $n ) . '" rows="4" placeholder="' . esc_attr( $c[0] ) . '">' . esc_textarea( $v ) . '</textarea>';
+			} elseif ( 'ta' === $c[1] ) {
+				$f = rk_ta( $n, $v, $c[0], 2 );
+			} else {
+				$f = rk_in( $n, $v, $c[0] );
+			}
+			$h .= '<td class="rk-c-' . esc_attr( $c[1] ) . '">' . $f . '</td>';
 		}
 		return $h . '<td><button type="button" class="button-link rk-del" title="Видалити">✕</button></td></tr>';
 	};
@@ -113,6 +125,13 @@ function rk_item_box( $post ) {
 	echo '<div class="rk-row"><label>Бренд</label>' . rk_in( 'rk[brand]', $g( 'brand' ), 'NIULI' ) . '</div>'; // phpcs:ignore
 	echo '<div class="rk-row"><label>Модель</label>' . rk_in( 'rk[model]', $g( 'model' ), 'CBY-AC30' ) . '</div>'; // phpcs:ignore
 	echo '<div class="rk-row"><label>Коротко для картки в каруселі</label>' . rk_in( 'rk[short]', $g( 'short' ), '(1.5 – 2.0 т)' ) . '</div>'; // phpcs:ignore
+	echo '</div>';
+	echo '<h4>Картка в каталозі категорії</h4>';
+	rk_pair( 'Тип (рядок над моделлю, напр. «Електроштабелер»; порожньо — повна назва)', 'kind', $d );
+	rk_pair( 'Плашка (напр. «Хіт продажів»; порожньо — «В наявності» / «Під замовлення»)', 'badge', $d );
+	echo '<div class="rk-grid3">';
+	echo '<div class="rk-row"><label>Вантажопідйомність у картці</label>' . rk_in( 'rk[card_cap]', $g( 'card_cap' ), '1500 кг (порожньо — з характеристик)' ) . '</div>'; // phpcs:ignore
+	echo '<div class="rk-row"><label>Висота підйому в картці</label>' . rk_in( 'rk[card_lift]', $g( 'card_lift' ), '3,5 м (порожньо — з характеристик)' ) . '</div>'; // phpcs:ignore
 	echo '</div>';
 	echo '<h4>Переваги біля ціни (до 4)</h4>';
 	rk_repeater(
@@ -246,7 +265,7 @@ add_action( 'save_post_rk_item', function ( $post_id ) {
 	$d['price']       = preg_replace( '/[^0-9.]/', '', (string) ( isset( $in['price'] ) ? $in['price'] : '' ) );
 	$d['price_old']   = preg_replace( '/[^0-9.]/', '', (string) ( isset( $in['price_old'] ) ? $in['price_old'] : '' ) );
 	$d['avail']       = isset( $in['avail'] ) && in_array( $in['avail'], array( 'in', 'order', 'out' ), true ) ? $in['avail'] : 'in';
-	foreach ( array( 'brand', 'model', 'short', 'related' ) as $k ) {
+	foreach ( array( 'brand', 'model', 'short', 'related', 'card_cap', 'card_lift', 'kind_uk', 'kind_ru', 'badge_uk', 'badge_ru' ) as $k ) {
 		$d[ $k ] = $txt( isset( $in[ $k ] ) ? $in[ $k ] : '' );
 	}
 	$d['adv']     = array_slice( $rows( isset( $in['adv'] ) ? $in['adv'] : array(), array( 't_uk', 'd_uk', 't_ru', 'd_ru' ) ), 0, 4 );

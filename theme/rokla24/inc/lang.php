@@ -32,7 +32,7 @@ add_filter( 'query_vars', function ( $vars ) {
 add_action( 'init', function () {
 	add_rewrite_rule( '^ru/?$', 'index.php?rk_lang=ru', 'top' );
 	add_rewrite_rule( '^ru/tovar/([^/]+)/?$', 'index.php?rk_lang=ru&rk_item_ru=$matches[1]', 'top' );
-	add_rewrite_rule( '^ru/katalog/([^/]+)/?$', 'index.php?rk_lang=ru&rk_cat=$matches[1]', 'top' );
+	add_rewrite_rule( '^ru/katalog/([^/]+)/?$', 'index.php?rk_lang=ru&rk_cat_ru=$matches[1]', 'top' );
 	// New rules → refresh the saved list once per theme version.
 	if ( get_option( 'rk_rewrite_ver' ) !== RK_VER ) {
 		update_option( 'rk_rewrite_ver', RK_VER );
@@ -109,7 +109,7 @@ function rk_lang_url( $lang ) {
 	}
 	if ( is_tax( 'rk_cat' ) && $pretty ) {
 		$t = get_queried_object();
-		return 'ru' === $lang ? home_url( '/ru/katalog/' . $t->slug . '/' ) : get_term_link( $t );
+		return 'ru' === $lang ? home_url( '/ru/katalog/' . rk_cat_slug_ru( $t ) . '/' ) : get_term_link( $t );
 	}
 	$url = remove_query_arg( 'lang' );
 	return 'ru' === $lang ? add_query_arg( 'lang', 'ru', $url ) : $url;
@@ -124,8 +124,11 @@ function rk_url( $url ) {
 	if ( untrailingslashit( $url ) === untrailingslashit( $home ) && get_option( 'permalink_structure' ) ) {
 		return home_url( '/ru/' );
 	}
-	if ( get_option( 'permalink_structure' ) && preg_match( '#^' . preg_quote( $home, '#' ) . 'katalog/([^/?]+)/?$#', $url, $m ) && term_exists( $m[1], 'rk_cat' ) ) {
-		return home_url( '/ru/katalog/' . $m[1] . '/' );
+	if ( get_option( 'permalink_structure' ) && preg_match( '#^' . preg_quote( $home, '#' ) . 'katalog/([^/?]+)/?$#', $url, $m ) ) {
+		$t = get_term_by( 'slug', $m[1], 'rk_cat' );
+		if ( $t ) {
+			return home_url( '/ru/katalog/' . rk_cat_slug_ru( $t ) . '/' );
+		}
 	}
 	if ( 0 === strpos( $url, home_url() ) || '/' === $url[0] ) {
 		return add_query_arg( 'lang', 'ru', $url );

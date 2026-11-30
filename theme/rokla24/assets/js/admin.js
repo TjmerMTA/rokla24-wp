@@ -1,10 +1,38 @@
-/* ROKLA24 product editor: tabs, repeaters, gallery, files, characteristic sets. */
+/* ROKLA24 editors (product, category page, logos): tabs, repeaters, pictures, gallery, files, characteristic sets. */
 jQuery(function($){
-  var box=$('#rk_item_box');
+  var box=$('#rk_item_box, #rk_cat_box, #rk_trust_box');
   if(!box.length) return;
 
+  // Small toolbar (bold, italic, link, list) over HTML text fields
+  var qtN=0;
+  function qt($scope){
+    if(!window.quicktags) return;
+    $scope.find('textarea.rk-qt').each(function(){
+      if(this.id && window.QTags && QTags.instances[this.id]) return;
+      if(this.closest('script')) return;
+      this.id='rkqt'+(++qtN)+'_'+Date.now()%100000;
+      quicktags({id:this.id,buttons:'strong,em,link,ul,li'});
+    });
+    if(window.QTags) QTags._buttonsInit();
+  }
+  qt(box);
+
+  // Picture picker (Media Library id); «ALT» opens the picture with its UA / RU ALT fields
+  box.on('click','.rk-pick-b',function(){
+    var $p=$(this).closest('.rk-pick'), f=wp.media({title:'Фото',button:{text:'Обрати'},library:{type:'image'},multiple:false});
+    f.on('select',function(){ var a=f.state().get('selection').first().toJSON(), u=(a.sizes&&a.sizes.thumbnail?a.sizes.thumbnail:a).url; $p.find('input').val(a.id).trigger('change'); $p.find('.rk-pv').html('<img src="'+u+'" alt="">'); $p.addClass('has'); });
+    f.open();
+  });
+  box.on('click','.rk-pick-x',function(){ var $p=$(this).closest('.rk-pick'); $p.find('input').val(''); $p.find('.rk-pv').empty(); $p.removeClass('has'); });
+  box.on('click','.rk-pick-ed,.rk-pv',function(){
+    var id=$(this).closest('.rk-pick').find('input').val(); if(!id) return;
+    var f=wp.media({title:'ALT (UA і RU) фото',button:{text:'Готово'},library:{type:'image'},multiple:false});
+    f.on('open',function(){ var s=f.state().get('selection'), a=wp.media.attachment(id); a.fetch(); s.reset([a]); });
+    f.open();
+  });
+
   // Tabs (remember the last one)
-  function tab(k){ box.find('.rk-tabs button').removeClass('on').filter('[data-tab="'+k+'"]').addClass('on'); box.find('.rk-pane').removeClass('on').filter('[data-pane="'+k+'"]').addClass('on'); try{sessionStorage.rkTab=k}catch(e){} }
+  function tab(k){ if(!box.find('.rk-tabs button[data-tab="'+k+'"]').length) return; box.find('.rk-tabs button').removeClass('on').filter('[data-tab="'+k+'"]').addClass('on'); box.find('.rk-pane').removeClass('on').filter('[data-pane="'+k+'"]').addClass('on'); try{sessionStorage.rkTab=k}catch(e){} }
   box.on('click','.rk-tabs button',function(){ tab($(this).data('tab')); });
   try{ if(sessionStorage.rkTab) tab(sessionStorage.rkTab); }catch(e){}
 
@@ -12,21 +40,21 @@ jQuery(function($){
   function renum($t){
     var name=$t.data('name');
     $t.find('tbody tr').each(function(i){
-      $(this).find('input,textarea').each(function(){ this.name=this.name.replace(new RegExp('rk\\['+name+'\\]\\[[^\\]]*\\]'),'rk['+name+']['+i+']'); });
+      $(this).find('input,textarea,select').each(function(){ if(this.name) this.name=this.name.replace(new RegExp('rk\\['+name+'\\]\\[[^\\]]*\\]'),'rk['+name+']['+i+']'); });
     });
     $t.nextAll('p').first().find('.rk-count').text($t.find('tbody tr').length+' шт.');
   }
   function addRow($t,vals){
     var tpl=$t.nextAll('script.rk-tpl').first().html(), $r=$(tpl.replace(/__i__/g,$t.find('tbody tr').length));
-    if(vals) $r.find('input,textarea').each(function(){ var k=this.name.match(/\[([a-z_]+)\]$/)[1]; if(vals[k]!==undefined) this.value=vals[k]; });
-    $t.find('tbody').append($r); renum($t); return $r;
+    if(vals) $r.find('input,textarea,select').each(function(){ var k=this.name.match(/\[([a-z_]+)\]$/)[1]; if(vals[k]!==undefined) this.value=vals[k]; });
+    $t.find('tbody').append($r); renum($t); qt($r); return $r;
   }
   box.find('.rk-rep').each(function(){
     var $t=$(this);
     $t.find('tbody').sortable({handle:'.rk-drag',axis:'y',update:function(){renum($t)}});
     renum($t);
   });
-  box.on('click','.rk-add',function(){ var $t=$(this).closest('p').prevAll('.rk-rep').first(); addRow($t).find('input,textarea').first().focus(); });
+  box.on('click','.rk-add',function(){ var $t=$(this).closest('p').prevAll('.rk-rep').first(); addRow($t).find('input[type=text],textarea,select').first().focus(); });
   box.on('click','.rk-rep .rk-del',function(){ var $t=$(this).closest('.rk-rep'); $(this).closest('tr').remove(); renum($t); });
 
   // Characteristic set of the ticked categories
