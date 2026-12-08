@@ -245,7 +245,11 @@ if ( $reviews ) :
 </section>
 <?php endif; ?>
 
-<section class="nums" style="background-image:url(<?php echo esc_url( rk_mod( 'nums_bg' ) ); ?>)">
+<section class="nums">
+  <picture class="nums-bg">
+	<?php if ( '' !== trim( (string) rk_mod( 'nums_bg_m' ) ) ) : ?><source media="(max-width:767px)" srcset="<?php echo esc_url( rk_mod( 'nums_bg_m' ) ); ?>"><?php endif; ?>
+    <img src="<?php echo esc_url( rk_mod( 'nums_bg' ) ); ?>" alt="<?php echo esc_attr( rk_mod( 'nums_alt' ) ); ?>" width="2626" height="400" loading="lazy">
+  </picture>
   <div class="wrap num-row">
 <?php
 for ( $i = 1; $i <= 6; $i++ ) :

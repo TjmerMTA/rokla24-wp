@@ -154,7 +154,9 @@ function rk_defaults() {
 		'reviews_title'    => 'Відгуки',
 
 		// Numbers strip.
-		'nums_bg'          => 'img:heli-1.jpg',
+		'nums_bg'          => 'img:sklad-skladskoj-tehniki-rokla24.webp',
+		'nums_bg_m'        => '',
+		'nums_alt'         => 'Склад складської техніки та навантажувачів ROKLA24',
 		'num_1_value'      => 'ROKLA24',
 		'num_1_label'      => "провідний постачальник\nскладської техніки\nв Україні",
 		'num_2_value'      => '10+',
@@ -300,6 +302,7 @@ function rk_defaults_ru() {
 		'clients_title'    => 'Наши постоянные клиенты',
 		'reviews_title'    => 'Отзывы',
 
+		'nums_alt'         => 'Склад складской техники и погрузчиков ROKLA24',
 		'num_1_label'      => "ведущий поставщик\nскладской техники\nв Украине",
 		'num_2_label'      => "лет на рынке\nскладской\nтехники",
 		'num_3_label'      => "довольных\nклиентов",

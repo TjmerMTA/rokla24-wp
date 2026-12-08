@@ -78,7 +78,14 @@ function rk_customizer_map() {
 				'reviews_title' => array( 'text', 'Заголовок відгуків (самі відгуки — меню «Відгуки»)' ),
 			),
 		),
-		'rk_nums'     => array( 'Смуга з цифрами', array( 'nums_bg' => array( 'image', 'Фон смуги' ) ) ),
+		'rk_nums'     => array(
+			'Смуга з цифрами',
+			array(
+				'nums_bg'   => array( 'image', 'Фон смуги (2626×400, WebP, затемнення 70 % додається само)' ),
+				'nums_bg_m' => array( 'image', 'Фон на телефоні (необовʼязково, вертикальне фото складу)' ),
+				'nums_alt'  => array( 'text', 'ALT фону' ),
+			),
+		),
 		'rk_service'  => array(
 			'Сервіс і форма',
 			array(
