@@ -32,8 +32,12 @@ function rk_br( $text ) {
 	return nl2br( esc_html( $text ), false );
 }
 
-/** Theme image URL. */
+/** Picture URL: a file name from the theme's assets/img, or a full address (e.g. copied from the Media Library). */
 function rk_img( $file ) {
+	$file = trim( (string) $file );
+	if ( preg_match( '#^(https?:)?//#', $file ) || ( '' !== $file && '/' === $file[0] ) ) {
+		return $file;
+	}
 	return RK_URI . '/assets/img/' . $file;
 }
 
@@ -63,9 +67,9 @@ function rk_href( $url ) {
 }
 
 /**
- * Parse a list field: one line = "Name | link | extra"; "- Name | link" is a child of the line above.
+ * Parse a list field: one line = "Name | link | extra | icon"; "- Name | link" is a child of the line above.
  *
- * @return array[] Each: [ 'title', 'url', 'extra', 'children' => [] ].
+ * @return array[] Each: [ 'title', 'url', 'extra', 'icon', 'children' => [] ].
  */
 function rk_lines( $key ) {
 	$out = array();
@@ -83,6 +87,7 @@ function rk_lines( $key ) {
 			'title'    => $parts[0],
 			'url'      => isset( $parts[1] ) ? $parts[1] : '',
 			'extra'    => isset( $parts[2] ) ? $parts[2] : '',
+			'icon'     => isset( $parts[3] ) ? preg_replace( '/[^a-z0-9-]/', '', strtolower( $parts[3] ) ) : '',
 			'children' => array(),
 		);
 		if ( $child && $out ) {
