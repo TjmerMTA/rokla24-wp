@@ -136,9 +136,14 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
 .hero .arr{position:absolute;top:50%;z-index:3;transform:translateY(-50%);font-size:34px;color:#fff;opacity:.8;padding:10px 4px;display:none}
 .hero .arr:hover{opacity:1}
 .hero .prev{left:8px}.hero .next{right:8px}
-.dots{position:absolute;left:0;right:0;bottom:16px;z-index:3;display:flex;justify-content:center;gap:8px}
-.dots button{width:34px;height:4px;background:rgba(255,255,255,.45);transition:background .2s}
-.dots button.on{background:#fff}
+/* Slider pagination: the same dashes in every slider of the site (hero, categories, new products, clients, reviews,
+   «see also», logos on category pages) — client remarks 02.12 */
+.dashes{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px;min-height:5px}
+.dashes[hidden]{display:none}
+.dashes button{width:36px;height:5px;padding:0;background:#8f9196;opacity:.7;transition:background .2s,opacity .2s}
+.dashes button:hover{opacity:1}
+.dashes button.on{background:var(--red);opacity:1}
+.hero .dashes{position:absolute;left:0;right:0;bottom:18px;z-index:3;margin:0}
 
 /* ---------- Four tiles ---------- */
 .features{padding:26px 0 30px;background:#fff}

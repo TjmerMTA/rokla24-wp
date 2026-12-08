@@ -127,9 +127,7 @@
 .logo-i{flex:0 0 50%;display:flex;align-items:center;justify-content:center;height:84px;padding:6px 18px;scroll-snap-align:start;position:relative}
 .logo-i+.logo-i::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;background:#a9aaad}
 .logo-i img{max-height:64px;max-width:100%;width:auto;object-fit:contain;mix-blend-mode:multiply}
-.dashes{display:flex;justify-content:center;gap:8px;margin-top:18px;min-height:6px}
-.dashes button{width:36px;height:5px;background:#8f9196;opacity:.7;transition:background .2s,opacity .2s}
-.dashes button.on{background:var(--red);opacity:1}
+/* Dashes under the logos: common style in main.css (.dashes) */
 
 /* Information blocks: text + photo, alternating sides */
 .c-facts{margin-top:34px}

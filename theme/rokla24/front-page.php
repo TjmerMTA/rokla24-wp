@@ -48,7 +48,7 @@ endfor;
 ?>
   <button class="arr prev" aria-label="<?php echo esc_attr( rk_t( 'Попередній слайд', 'Предыдущий слайд' ) ); ?>"><?php echo rk_icon( 'chevron-left' ); // phpcs:ignore ?></button>
   <button class="arr next" aria-label="<?php echo esc_attr( rk_t( 'Наступний слайд', 'Следующий слайд' ) ); ?>"><?php echo rk_icon( 'chevron-right' ); // phpcs:ignore ?></button>
-  <div class="dots"></div>
+  <div class="dashes"></div>
 </section>
 
 <section class="features">
