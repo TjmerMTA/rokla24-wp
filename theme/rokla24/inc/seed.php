@@ -56,44 +56,7 @@ function rk_seed_image( $file, $title ) {
 }
 
 function rk_seed() {
-	$li_uk = 'Електронавантажувач HELI з літій-іонною батареєю';
-	$li_ru = 'Электропогрузчик HELI с литий-ионной батареей';
-	// uk title, ru title, picture, series, capacity, lift height, badge uk, badge ru, li-ion, link.
-	$products = array(
-		array( $li_uk . ' (Li-ion)', $li_ru . ' (Li-ion)', 'p5.jpg', 'Серія G CPD85-100', '8 500 - 10 000 кг', '3 000 - 6 000 мм', '', '', 'так', '/katalog/navantazhuvachi/elektrychni/' ),
-		array( $li_uk, $li_ru, 'p2.jpg', 'Серія G3 CPDSQ15-20', '1 500 - 2 000 кг', '2 000 - 6 500 мм', 'Новинка', 'Новинка', 'так', '/katalog/navantazhuvachi/elektrychni/' ),
-		array( $li_uk, $li_ru, 'p3.jpg', 'Серія H4 CPD15-38', '1 500 - 3 800 кг', '3 000 - 7 000 мм', 'Новинка', 'Новинка', 'так', '/katalog/navantazhuvachi/elektrychni/' ),
-		array( 'Дизельний позашляховий навантажувач HELI', 'Дизельный внедорожный погрузчик HELI', 'p1.jpg', 'Серія G3 CPCD35-KU1Y2G3', '3 500 кг', '3 000 мм', 'В наявності', 'В наличии', '', '/katalog/navantazhuvachi/dyzelni/' ),
-		array( 'Електронавантажувач HELI', 'Электропогрузчик HELI', 'p4.jpg', 'Серія H4 CPD15-38', '1 500 - 3 800 кг', '3 000 - 7 000 мм', 'Новинка', 'Новинка', '', '/katalog/navantazhuvachi/elektrychni/' ),
-		array( 'Електроштабелер HELI з літій-іонною батареєю (Li-ion)', 'Электроштабелер HELI с литий-ионной батареей (Li-ion)', 'p6.jpg', 'Серія CDD16-20A2FLiH', '1 600 - 2 000 кг', '3 000 мм', 'Новинка', 'Новинка', 'так', '/katalog/elektrychni-shtabelery/' ),
-	);
-	foreach ( $products as $i => $p ) {
-		$id = wp_insert_post(
-			array(
-				'post_type'   => 'rk_product',
-				'post_status' => 'publish',
-				'post_title'  => $p[0],
-				'menu_order'  => $i + 1,
-			)
-		);
-		if ( ! $id || is_wp_error( $id ) ) {
-			continue;
-		}
-		set_post_thumbnail( $id, rk_seed_image( $p[2], $p[0] ) );
-		$meta = array(
-			'title_ru' => $p[1],
-			'series'   => $p[3],
-			'weight'   => $p[4],
-			'height'   => $p[5],
-			'badge'    => $p[6],
-			'badge_ru' => $p[7],
-			'liion'    => $p[8],
-			'link'     => $p[9],
-		);
-		foreach ( $meta as $k => $v ) {
-			update_post_meta( $id, '_rk_' . $k, $v );
-		}
-	}
+	// «Новинки» are catalog products now (inc/seed-0812.php marks them), nothing to seed here.
 
 	// uk company, ru company, person, date, picture, uk text, ru text.
 	$r1 = array(

@@ -71,8 +71,8 @@ function rk_customizer_map() {
 		'rk_why'      => array(
 			'Новинки, «Чому HELI», клієнти, відгуки',
 			array(
-				'news_title'    => array( 'text', 'Заголовок новинок (самі новинки — меню «Новинки»)' ),
-				'news_more'     => array( 'text', 'Новинки: посилання на товар' ),
+				'news_title'    => array( 'text', 'Заголовок новинок (самі новинки — товари каталогу з позначкою «Показувати в Новинках»)' ),
+				'news_buy'      => array( 'text', 'Новинки: кнопка «Купити»' ),
 				'why_title'     => array( 'text', 'Заголовок «Чому HELI»' ),
 				'clients_title' => array( 'text', 'Заголовок клієнтів' ),
 				'reviews_title' => array( 'text', 'Заголовок відгуків (самі відгуки — меню «Відгуки»)' ),

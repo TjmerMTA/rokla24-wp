@@ -49,7 +49,8 @@ add_action( 'init', function () {
 				'all_items'     => 'Усі новинки',
 			),
 			'public'        => false,
-			'show_ui'       => true,
+			// Old hand-made «Новинки»: since 02.12 the home block shows catalog products («Товари» → «Показувати в Новинках»).
+			'show_ui'       => false,
 			'menu_icon'     => 'dashicons-products',
 			'menu_position' => 21,
 			'supports'      => array( 'title', 'thumbnail', 'page-attributes' ),

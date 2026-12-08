@@ -133,6 +133,13 @@ function rk_item_box( $post ) {
 	echo '<div class="rk-row"><label>Вантажопідйомність у картці</label>' . rk_in( 'rk[card_cap]', $g( 'card_cap' ), '1500 кг (порожньо — з характеристик)' ) . '</div>'; // phpcs:ignore
 	echo '<div class="rk-row"><label>Висота підйому в картці</label>' . rk_in( 'rk[card_lift]', $g( 'card_lift' ), '3,5 м (порожньо — з характеристик)' ) . '</div>'; // phpcs:ignore
 	echo '</div>';
+	echo '<h4>Блок «Новинки техніки HELI» на головній</h4>';
+	echo '<div class="rk-grid3">';
+	echo '<div class="rk-row"><label><input type="checkbox" name="rk[is_new]" value="1"' . checked( $g( 'is_new' ), '1', false ) . '> Показувати в «Новинках» на головній</label><p class="description">Порядок — поле «Порядок» праворуч. Якщо не позначено жодного товару — показуються 6 останніх.</p></div>'; // phpcs:ignore
+	echo '<div class="rk-row"><label>Серія (рядок під назвою, без слова «Серія»)</label>' . rk_in( 'rk[series]', $g( 'series' ), 'H4 CPD35-A3LiH4-M (порожньо — модель)' ) . '</div>'; // phpcs:ignore
+	echo '<div class="rk-row"><label>Мітка праворуч угорі</label>' . rk_in( 'rk[tag]', $g( 'tag' ), 'LI-ION / DIESEL / LPG' ) . '<p class="description">«LI-ION» — зелена рамка, інші — сіра.</p></div>'; // phpcs:ignore
+	echo '</div>';
+	echo '<p class="description">У картці новинки: плашка (або «В наявності»), фото, тип і назва (поле «Тип» вище, порожньо — назва товару), серія, вантажопідйомність і висота підйому з полів вище, ціна, кнопка «Купити» (форма замовлення з назвою моделі). ALT фото — з Медіафайлів (UA і RU), порожньо — «тип + серія».</p>';
 	echo '<h4>Переваги біля ціни (до 4)</h4>';
 	rk_repeater(
 		'adv',
@@ -265,7 +272,8 @@ add_action( 'save_post_rk_item', function ( $post_id ) {
 	$d['price']       = preg_replace( '/[^0-9.]/', '', (string) ( isset( $in['price'] ) ? $in['price'] : '' ) );
 	$d['price_old']   = preg_replace( '/[^0-9.]/', '', (string) ( isset( $in['price_old'] ) ? $in['price_old'] : '' ) );
 	$d['avail']       = isset( $in['avail'] ) && in_array( $in['avail'], array( 'in', 'order', 'out' ), true ) ? $in['avail'] : 'in';
-	foreach ( array( 'brand', 'model', 'short', 'related', 'card_cap', 'card_lift', 'kind_uk', 'kind_ru', 'badge_uk', 'badge_ru' ) as $k ) {
+	$d['is_new']      = ! empty( $in['is_new'] ) ? '1' : '';
+	foreach ( array( 'brand', 'model', 'short', 'related', 'card_cap', 'card_lift', 'kind_uk', 'kind_ru', 'badge_uk', 'badge_ru', 'series', 'tag' ) as $k ) {
 		$d[ $k ] = $txt( isset( $in[ $k ] ) ? $in[ $k ] : '' );
 	}
 	$d['adv']     = array_slice( $rows( isset( $in['adv'] ) ? $in['adv'] : array(), array( 't_uk', 'd_uk', 't_ru', 'd_ru' ) ), 0, 4 );
@@ -298,6 +306,11 @@ add_action( 'save_post_rk_item', function ( $post_id ) {
 	$d['desc_ru'] = isset( $_POST['rk_desc_ru'] ) ? wp_kses_post( wp_unslash( $_POST['rk_desc_ru'] ) ) : '';
 	update_post_meta( $post_id, '_rk_data', $d );
 	update_post_meta( $post_id, '_rk_price', $d['price'] );
+	if ( $d['is_new'] ) {
+		update_post_meta( $post_id, '_rk_new', '1' ); // separate key: the home page asks the database for it.
+	} else {
+		delete_post_meta( $post_id, '_rk_new' );
+	}
 	$slug_ru = isset( $_POST['rk_slug_ru'] ) ? sanitize_title( wp_unslash( $_POST['rk_slug_ru'] ) ) : '';
 	if ( '' === $slug_ru && '' !== $d['title_ru'] ) {
 		$slug_ru = rk_translit( $d['title_ru'], 'ru' );

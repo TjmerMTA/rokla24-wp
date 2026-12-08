@@ -128,6 +128,34 @@ function rk_home_cats() {
 	return $out;
 }
 
+/**
+ * Products of «Новинки техніки HELI» on the home page: catalog products marked «Показувати в Новинках»
+ * (order: «Порядок», then newest); none marked — the 6 newest products.
+ */
+function rk_news_items() {
+	$args  = array(
+		'post_type'      => 'rk_item',
+		'posts_per_page' => 12,
+		'orderby'        => array(
+			'menu_order' => 'ASC',
+			'date'       => 'DESC',
+		),
+	);
+	$items = get_posts( $args + array( 'meta_key' => '_rk_new' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+	if ( ! $items ) {
+		$args['posts_per_page'] = 6;
+		$args['orderby']        = 'date';
+		$items                  = get_posts( $args );
+	}
+	return $items;
+}
+
+/** Price «920 000» (no decimals when whole). */
+function rk_price_fmt( $n ) {
+	$n = (float) $n;
+	return number_format( $n, ( floor( $n ) == $n ) ? 0 : 2, ',', ' ' ); // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual
+}
+
 /** Card values of a product for the catalog grid. */
 function rk_card( $post ) {
 	$post = get_post( $post );

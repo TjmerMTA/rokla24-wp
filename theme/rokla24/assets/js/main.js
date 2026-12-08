@@ -154,7 +154,10 @@
   var mLead=modal?modal.querySelector('.lead'):null, mL0=mLead?mLead.textContent:'';
   function openModal(product){
     if(!modal) return; lastFocus=document.activeElement; closeDrawer(); closeAll();
-    if(mTitle){ mTitle.textContent=product?((RK.lang==='ru'?'Заказать: ':'Замовити: ')+product):mT0; }
+    if(mTitle){
+      mTitle.textContent=product?(RK.lang==='ru'?'Заказать':'Замовити'):mT0;
+      if(product){ var pn=document.createElement('span'); pn.className='m-prod'; pn.textContent=product; mTitle.appendChild(pn); }
+    }
     if(mLead){ mLead.textContent=product&&T.order?T.order:mL0; }
     if(mMsg){ mMsg.value=product?((RK.lang==='ru'?'Заказ: ':'Замовлення: ')+product):mM0; }
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); setTimeout(function(){ var f=modal.querySelector('input[name=name]'); if(f) f.focus(); },60);

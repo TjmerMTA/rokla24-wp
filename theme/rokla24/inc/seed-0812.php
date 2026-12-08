@@ -89,3 +89,90 @@ function rk_seed_0812_cats() {
 		}
 	}
 }
+
+/** Products of the «Новинки техніки HELI» mockup + the Li-ion stacker, all marked «Показувати в Новинках». */
+function rk_seed_0812_news() {
+	$li_uk = 'Електронавантажувач HELI з літій-іонною батареєю';
+	$li_ru = 'Электропогрузчик HELI с литий-ионной батареей';
+	$di_uk = 'Дизельний всюдихідний (позашляховий) навантажувач HELI';
+	$di_ru = 'Дизельный вседорожный (внедорожный) погрузчик HELI';
+	// [category, kind UA, kind RU, series, price, capacity kg, lift mm, tag, picture, engine UA, engine RU].
+	$news = array(
+		array( 'elektrychni-navantazhuvachi', $li_uk, $li_ru, 'H4 CPD35-A3LiH4-M', '920000', 3500, 3300, 'LI-ION', 'p3.jpg', 'Електродвигун AC, Li-ion 80 В', 'Электродвигатель AC, Li-ion 80 В' ),
+		array( 'elektrychni-navantazhuvachi', $li_uk, $li_ru, 'H4 CPD30-A3LiH4-M', '850000', 3000, 3300, 'LI-ION', 'p4.jpg', 'Електродвигун AC, Li-ion 80 В', 'Электродвигатель AC, Li-ion 80 В' ),
+		array( 'dyzelni-navantazhuvachi', $di_uk, $di_ru, 'G3 CPCD30-KU1Y2G3', '780000', 3000, 3000, 'DIESEL', 'p1.jpg', 'Дизель, повний привід 4WD', 'Дизель, полный привод 4WD' ),
+		array( 'elektrychni-navantazhuvachi', $li_uk, $li_ru, 'G2 CPD16SQ-GE2LI', '680000', 1600, 4700, 'LI-ION', 'p2.jpg', 'Електродвигун AC, Li-ion 48 В', 'Электродвигатель AC, Li-ion 48 В' ),
+	);
+	$num = function ( $n ) {
+		return number_format( $n, 0, '', ' ' );
+	};
+	foreach ( $news as $i => $n ) {
+		$model = $n[3];
+		if ( get_posts( array( 'post_type' => 'rk_item', 'title' => $n[1] . ' ' . $model, 'post_status' => 'any', 'fields' => 'ids' ) ) ) {
+			continue;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'rk_item',
+				'post_status'  => 'publish',
+				'post_title'   => $n[1] . ' ' . $model,
+				'post_name'    => sanitize_title( 'heli-' . $model ),
+				'post_content' => '<p>' . esc_html( $n[1] ) . ' серії ' . esc_html( $model ) . ': вантажопідйомність ' . $num( $n[5] ) . ' кг, висота підйому ' . $num( $n[6] ) . ' мм. Офіційна гарантія, сервіс і запчастини від ROKLA24.</p>',
+				'menu_order'   => $i + 1,
+			)
+		);
+		if ( ! $id || is_wp_error( $id ) ) {
+			continue;
+		}
+		$pic = rk_seed_pic( $n[8], $n[1] . ' Серія ' . $model, $n[2] . ' Серия ' . $model );
+		$d   = array(
+			'title_ru'  => $n[2] . ' ' . $model,
+			'price'     => $n[4],
+			'price_old' => '',
+			'avail'     => 'in',
+			'brand'     => 'HELI',
+			'model'     => $model,
+			'short'     => '(' . number_format( $n[5] / 1000, 1, '.', '' ) . ' т)',
+			'kind_uk'   => $n[1],
+			'kind_ru'   => $n[2],
+			'card_cap'  => $num( $n[5] ) . ' кг',
+			'card_lift' => $num( $n[6] ) . ' мм',
+			'series'    => $model,
+			'tag'       => $n[7],
+			'is_new'    => '1',
+			'gallery'   => array_filter( array( $pic ) ),
+			'specs'     => rk_seed_specs(
+				array(
+					array( 'Вантажопідйомність', 'Грузоподъемность', $num( $n[5] ) . ' кг' ),
+					array( 'Висота підйому', 'Высота подъема', $num( $n[6] ) . ' мм' ),
+					array( 'Двигун', 'Двигатель', $n[9], $n[10] ),
+				)
+			),
+			'desc_ru'   => '<p>' . esc_html( $n[2] ) . ' серии ' . esc_html( $model ) . ': грузоподъемность ' . $num( $n[5] ) . ' кг, высота подъема ' . $num( $n[6] ) . ' мм. Официальная гарантия, сервис и запчасти от ROKLA24.</p>',
+		);
+		update_post_meta( $id, '_rk_data', $d );
+		update_post_meta( $id, '_rk_price', $d['price'] );
+		update_post_meta( $id, '_rk_slug_ru', sanitize_title( 'heli-' . $model ) );
+		update_post_meta( $id, '_rk_new', '1' );
+		if ( $pic ) {
+			set_post_thumbnail( $id, $pic );
+		}
+		$cats = array_filter( array( rk_seed_term_id( $n[0] ), rk_seed_term_id( 'navantazhuvachi' ) ) );
+		wp_set_object_terms( $id, array_values( $cats ), 'rk_cat' );
+	}
+	// The Li-ion stacker of the demo catalog joins them as the 5th card.
+	$st = get_page_by_path( 'elektroshtabeler-heli-cdd16-20a2flih', OBJECT, 'rk_item' );
+	if ( $st ) {
+		$d = rk_item_data( $st->ID );
+		$d['kind_uk']   = 'Електроштабелер HELI з літій-іонною батареєю';
+		$d['kind_ru']   = 'Электроштабелер HELI с литий-ионной батареей';
+		$d['series']    = 'CDD16-20A2FLiH';
+		$d['tag']       = 'LI-ION';
+		$d['card_cap']  = '1 600 кг';
+		$d['card_lift'] = '3 000 мм';
+		$d['is_new']    = '1';
+		update_post_meta( $st->ID, '_rk_data', $d );
+		update_post_meta( $st->ID, '_rk_new', '1' );
+		wp_update_post( array( 'ID' => $st->ID, 'menu_order' => 5 ) );
+	}
+}

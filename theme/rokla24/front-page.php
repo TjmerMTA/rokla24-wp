@@ -129,42 +129,44 @@ if ( $as_cats ) :
 </section>
 
 <?php
-$products = get_posts(
-	array(
-		'post_type'      => 'rk_product',
-		'posts_per_page' => 20,
-		'orderby'        => array(
-			'menu_order' => 'ASC',
-			'date'       => 'DESC',
-		),
-	)
-);
+// «Новинки техніки HELI»: products straight from the catalog (client remarks 02.12, point 5).
+$news = rk_news_items();
+// Thin line icons, stroke #777: weight with «KG» and a two-way vertical arrow.
+$ico_kg = '<svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><circle cx="12" cy="5.2" r="2.2"/><path d="M7.2 8.6h9.6l3 12.2H4.2z"/><text x="12" y="18.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.6" font-weight="700" fill="currentColor" stroke="none">KG</text></svg>';
+$ico_up = '<svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M8.2 6.3 12 2.5l3.8 3.8M8.2 17.7 12 21.5l3.8-3.8"/></svg>';
 ?>
 <section class="news grey">
   <div class="wrap">
-<?php if ( $products ) : ?>
+<?php if ( $news ) : ?>
     <h2 class="title"><?php echo esc_html( rk_mod( 'news_title' ) ); ?></h2>
-    <div class="car" data-car>
+    <div class="car nw-car" data-car>
       <button class="arr prev" aria-label="<?php echo esc_attr( rk_t( 'Назад', 'Назад' ) ); ?>"><?php echo rk_icon( 'chevron-left' ); // phpcs:ignore ?></button>
       <div class="track">
 	<?php
-	foreach ( $products as $p ) :
-		$title = rk_ptitle( $p );
-		$badge = 'ru' === rk_lang() && rk_meta( $p->ID, 'badge_ru' ) ? rk_meta( $p->ID, 'badge_ru' ) : rk_meta( $p->ID, 'badge' );
-		$img   = get_the_post_thumbnail_url( $p, 'full' );
-		$link  = rk_href( rk_meta( $p->ID, 'link' ) );
+	foreach ( $news as $p ) :
+		$d      = rk_item_data( $p->ID );
+		$c      = rk_card( $p );
+		$name   = '' !== $c['kind'] ? $c['kind'] : rk_item_title( $p );
+		$series = ! empty( $d['series'] ) ? $d['series'] : ( isset( $d['model'] ) ? $d['model'] : '' );
+		$ser    = '' !== $series ? rk_t( 'Серія', 'Серия' ) . ' ' . $series : '';
+		$tag    = isset( $d['tag'] ) ? trim( $d['tag'] ) : '';
+		$link   = rk_item_url( $p );
+		$tid    = (int) get_post_thumbnail_id( $p );
+		$img    = $tid ? wp_get_attachment_image_url( $tid, 'medium_large' ) : '';
+		$model  = trim( $name . ' ' . $ser );
 		?>
-        <div class="card">
-          <div class="badges"><?php if ( $badge ) : ?><span class="badge"><?php echo esc_html( $badge ); ?></span><?php endif; ?><?php if ( rk_meta( $p->ID, 'liion' ) ) : ?><span class="liion">LI ION</span><?php endif; ?></div>
-		<?php if ( $img ) : ?><a href="<?php echo esc_url( $link ); ?>" tabindex="-1"><img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy"></a><?php endif; ?>
-          <h3><a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $title ); ?></a></h3>
-          <div class="ser"><?php echo esc_html( rk_meta( $p->ID, 'series' ) ); ?></div>
+        <article class="nw">
+          <div class="badges"><?php if ( $c['badge'] ) : ?><span class="badge <?php echo esc_attr( $c['cls'] ); ?>"><?php echo esc_html( $c['badge'] ); ?></span><?php endif; ?><?php if ( '' !== $tag ) : ?><span class="tag<?php echo false !== stripos( $tag, 'li' ) ? ' li' : ''; ?>"><?php echo esc_html( $tag ); ?></span><?php endif; ?></div>
+          <a class="nw-pic" href="<?php echo esc_url( $link ); ?>" tabindex="-1"><?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( rk_alt( $tid, $model ) ); ?>" loading="lazy"><?php endif; ?></a>
+          <h3><a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $name ); ?></a></h3>
+		<?php if ( '' !== $ser ) : ?><div class="ser"><?php echo esc_html( $ser ); ?></div><?php endif; ?>
           <div class="spec">
-		<?php if ( rk_meta( $p->ID, 'weight' ) ) : ?><span title="<?php echo esc_attr( rk_t( 'Вантажопідйомність', 'Грузоподъемность' ) ); ?>"><?php echo rk_icon( 'weight' ); // phpcs:ignore ?><?php echo esc_html( rk_meta( $p->ID, 'weight' ) ); ?></span><?php endif; ?>
-		<?php if ( rk_meta( $p->ID, 'height' ) ) : ?><span title="<?php echo esc_attr( rk_t( 'Висота підйому', 'Высота подъема' ) ); ?>"><?php echo rk_icon( 'move-vertical' ); // phpcs:ignore ?><?php echo esc_html( rk_meta( $p->ID, 'height' ) ); ?></span><?php endif; ?>
+		<?php if ( $c['cap'] ) : ?><span title="<?php echo esc_attr( rk_t( 'Вантажопідйомність', 'Грузоподъемность' ) ); ?>"><?php echo $ico_kg; // phpcs:ignore ?><?php echo esc_html( $c['cap'] ); ?></span><?php endif; ?>
+		<?php if ( $c['lift'] ) : ?><span title="<?php echo esc_attr( rk_t( 'Висота підйому', 'Высота подъема' ) ); ?>"><?php echo $ico_up; // phpcs:ignore ?><?php echo esc_html( $c['lift'] ); ?></span><?php endif; ?>
           </div>
-          <a class="more" href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( rk_mod( 'news_more' ) ); ?></a>
-        </div>
+          <div class="nw-price"><?php echo '' !== (string) ( isset( $d['price'] ) ? $d['price'] : '' ) ? esc_html( rk_price_fmt( $d['price'] ) ) . ' <small>' . esc_html( rk_t( 'грн', 'грн' ) ) . '</small>' : '<span class="ask">' . esc_html( rk_t( 'Ціну уточнюйте', 'Цену уточняйте' ) ) . '</span>'; ?></div>
+          <button class="nw-buy" type="button" data-callback data-product="<?php echo esc_attr( $model ); ?>"><?php echo esc_html( rk_mod( 'news_buy' ) ); ?></button>
+        </article>
 	<?php endforeach; ?>
       </div>
       <button class="arr next" aria-label="<?php echo esc_attr( rk_t( 'Далі', 'Далее' ) ); ?>"><?php echo rk_icon( 'chevron-right' ); // phpcs:ignore ?></button>
