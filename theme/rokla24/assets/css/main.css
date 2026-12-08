@@ -349,6 +349,8 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
 .car .arr:hover{color:var(--red)}
 .car .arr[disabled]{opacity:.25;cursor:default}
 .car .prev{left:-40px}.car .next{right:-40px}
+/* Not enough room outside the 1200 container: arrows go inside the row (no sideways scroll at 960–1259) */
+@media (min-width:960px) and (max-width:1259px){ .car{padding:0 36px!important} .car .prev{left:0}.car .next{right:0} }
 
 /* ---------- Assortment: categories from the catalog; phones — one card per screen, dashes under the row ---------- */
 .assort{padding:36px 0 30px}
