@@ -60,7 +60,7 @@ function rk_customizer_map() {
 				'heli_b2_alt'   => array( 'text', 'Банер 2: ALT картинки' ),
 			),
 		),
-		'rk_as'       => array( 'Асортимент HELI', array( 'as_title' => array( 'text', 'Заголовок' ) ) ),
+		'rk_as'       => array( 'Асортимент HELI', array( 'as_title' => array( 'text', 'Заголовок (самі категорії беруться з каталогу: Товари → Категорії → вкладка «Картинка і головна»)' ) ) ),
 		'rk_cats'     => array(
 			'Розділи каталогу (5 плиток)',
 			array(
@@ -138,11 +138,6 @@ function rk_customizer_map() {
 		$m['rk_features'][1][ "feat_{$i}_title" ] = array( 'text', "Плитка {$i}: заголовок" );
 		$m['rk_features'][1][ "feat_{$i}_text" ]  = array( 'textarea', "Плитка {$i}: текст" );
 		$m['rk_features'][1][ "feat_{$i}_url" ]   = array( 'url', "Плитка {$i}: посилання" );
-	}
-	for ( $i = 1; $i <= 5; $i++ ) {
-		$m['rk_as'][1][ "as_{$i}_title" ] = array( 'text', "Позиція {$i}: назва" );
-		$m['rk_as'][1][ "as_{$i}_url" ]   = array( 'url', "Позиція {$i}: посилання" );
-		$m['rk_as'][1][ "as_{$i}_img" ]   = array( 'image', "Позиція {$i}: картинка" );
 	}
 	for ( $i = 1; $i <= 5; $i++ ) {
 		$m['rk_cats'][1][ "cat_{$i}_title" ] = array( 'text', "Плитка {$i}: назва" );

@@ -65,6 +65,69 @@ function rk_cat_seo( $term, $what ) {
 	return $txt ? wp_trim_words( wp_strip_all_tags( $txt ), 26, '…' ) : '';
 }
 
+/**
+ * Categories for the home slider «Асортимент складської техніки HELI» — straight from the catalog:
+ * every category with «Показувати на головній» (on by default), in the order of its «Порядок на головній», then by name.
+ * Each: [ 'term', 'name', 'url', 'img', 'alt' ]. Picture — «Картинка категорії», else the photo of its first product;
+ * empty ALT in the Media Library → «<категорія> HELI».
+ */
+function rk_home_cats() {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'rk_cat',
+			'hide_empty' => false,
+		)
+	);
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+	$out = array();
+	foreach ( $terms as $t ) {
+		$d = rk_cat_page( $t );
+		if ( isset( $d['home_on'] ) && '0' === (string) $d['home_on'] ) {
+			continue;
+		}
+		$tid = isset( $d['thumb'] ) ? (int) $d['thumb'] : 0;
+		if ( ! $tid ) {
+			$first = get_posts(
+				array(
+					'post_type'      => 'rk_item',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'orderby'        => array(
+						'menu_order' => 'ASC',
+						'date'       => 'DESC',
+					),
+					'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+					'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+						array(
+							'taxonomy' => 'rk_cat',
+							'terms'    => $t->term_id,
+						),
+					),
+				)
+			);
+			$tid = $first ? (int) get_post_thumbnail_id( $first[0] ) : 0;
+		}
+		$name  = rk_term_name( $t );
+		$out[] = array(
+			'term'  => $t,
+			'order' => isset( $d['home_order'] ) && '' !== (string) $d['home_order'] ? (int) $d['home_order'] : 100,
+			'name'  => $name,
+			'url'   => rk_cat_url( $t ),
+			'img'   => $tid ? wp_get_attachment_image_url( $tid, 'medium_large' ) : '',
+			'alt'   => rk_alt( $tid, $name . ' HELI' ),
+		);
+	}
+	usort(
+		$out,
+		function ( $a, $b ) {
+			return $a['order'] === $b['order'] ? strcmp( $a['name'], $b['name'] ) : $a['order'] - $b['order'];
+		}
+	);
+	return $out;
+}
+
 /** Card values of a product for the catalog grid. */
 function rk_card( $post ) {
 	$post = get_post( $post );
@@ -325,6 +388,7 @@ add_action( 'rk_cat_edit_form', function ( $term ) {
 		'facts' => 'Інформаційні блоки',
 		'faq'   => 'Часті запитання',
 		'seo'   => 'SEO',
+		'home'  => 'Картинка і головна',
 	);
 	echo '<div class="rk-tabs">';
 	foreach ( $tabs as $k => $t ) {
@@ -454,7 +518,12 @@ add_action( 'rk_cat_edit_form', function ( $term ) {
 	rk_pair( 'HTML Title', 'meta_title', $d );
 	rk_pair( 'META Description', 'meta_desc', $d, 'ta' );
 	echo '<div class="rk-row"><label>URL</label><div class="rk-pair"><span class="rk-l">UA</span><code>' . esc_html( home_url( '/katalog/' ) ) . '</code><em>' . esc_html( $term->slug ) . ' — поле «Слаг» вище</em></div><div class="rk-pair"><span class="rk-l">RU</span><code>' . esc_html( home_url( '/ru/katalog/' ) ) . '</code>' . rk_in( 'rk_slug_ru', get_term_meta( $term->term_id, 'rk_slug_ru', true ), $term->slug ) . '</div></div>'; // phpcs:ignore
-	echo '<div class="rk-row"><label>Картинка категорії для «Дивіться також» інших категорій</label>' . rk_pick( 'rk[thumb]', $g( 'thumb' ) ) . '</div>'; // phpcs:ignore
+	echo '</div>';
+
+	// Picture of the category and the home slider «Асортимент складської техніки HELI».
+	echo '<div class="rk-pane" data-pane="home"><p class="description">Слайдер «Асортимент складської техніки HELI» на головній бере категорії з каталогу сам. Тут — картинка категорії (вона ж у «Дивіться також» інших категорій), чи показувати категорію в слайдері і її місце. Порожня картинка — береться фото першого товару категорії. ALT картинки (UA і RU) — кнопка «ALT»; якщо ALT порожній, на сайті буде «Назва категорії HELI».</p>';
+	echo '<div class="rk-row"><label>Картинка категорії (бажано товар на білому фоні, ~600×480)</label>' . rk_pick( 'rk[thumb]', $g( 'thumb' ) ) . '</div>'; // phpcs:ignore
+	echo '<div class="rk-grid3"><div class="rk-row"><label><input type="checkbox" name="rk[home_on]" value="1"' . checked( $g( 'home_on', '1' ), '1', false ) . '> Показувати в слайдері на головній</label></div><div class="rk-row"><label>Порядок у слайдері (менше — лівіше)</label><input type="number" min="0" max="999" name="rk[home_order]" value="' . esc_attr( $g( 'home_order', '' ) ) . '" placeholder="100"></div></div>'; // phpcs:ignore
 	echo '</div>';
 	echo '</div>';
 } );
@@ -532,6 +601,8 @@ add_action( 'edited_rk_cat', function ( $term_id ) {
 		$d[ $k . '_after' ] = min( 500, absint( $v( $k . '_after' ) ) );
 	}
 	$d['form_on']  = '1' === (string) $v( 'form_on' ) ? '1' : '0';
+	$d['home_on']  = '1' === (string) $v( 'home_on' ) ? '1' : '0';
+	$d['home_order'] = '' === trim( (string) $v( 'home_order' ) ) ? '' : min( 999, absint( $v( 'home_order' ) ) );
 	$d['trust_on'] = '1' === (string) $v( 'trust_on' ) ? '1' : '0';
 	$d['b1_ic']    = $ic( $v( 'b1_ic' ) );
 	$d['b2_ic']    = $ic( $v( 'b2_ic' ) );

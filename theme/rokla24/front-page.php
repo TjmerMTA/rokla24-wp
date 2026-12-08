@@ -87,26 +87,26 @@ endfor;
   </div>
 </section>
 
+<?php
+// «Асортимент складської техніки HELI»: categories straight from the catalog (client remarks 02.12, point 4).
+$as_cats = rk_home_cats();
+if ( $as_cats ) :
+	?>
 <section class="assort">
   <div class="wrap">
     <h2 class="title"><?php echo esc_html( rk_mod( 'as_title' ) ); ?></h2>
-    <div class="car" data-car>
+    <div class="car as-car" data-car>
       <button class="arr prev" aria-label="<?php echo esc_attr( rk_t( 'Назад', 'Назад' ) ); ?>"><?php echo rk_icon( 'chevron-left' ); // phpcs:ignore ?></button>
       <div class="track">
-<?php for ( $i = 1; $i <= 5; $i++ ) : ?>
-<?php
-	$t = rk_mod( "as_{$i}_title" );
-	if ( '' === trim( $t ) ) {
-		continue;
-	}
-	?>
-        <a class="as-item" href="<?php echo esc_url( rk_href( rk_mod( "as_{$i}_url" ) ) ); ?>"><img src="<?php echo esc_url( rk_mod( "as_{$i}_img" ) ); ?>" alt="<?php echo esc_attr( $t ); ?>" loading="lazy"><span><?php echo esc_html( $t ); ?></span></a>
-<?php endfor; ?>
+	<?php foreach ( $as_cats as $c ) : ?>
+        <a class="as-item" href="<?php echo esc_url( $c['url'] ); ?>"><span class="as-pic"><?php if ( $c['img'] ) : ?><img src="<?php echo esc_url( $c['img'] ); ?>" alt="<?php echo esc_attr( $c['alt'] ); ?>" loading="lazy"><?php endif; ?></span><span class="as-n"><?php echo esc_html( $c['name'] ); ?></span></a>
+	<?php endforeach; ?>
       </div>
       <button class="arr next" aria-label="<?php echo esc_attr( rk_t( 'Далі', 'Далее' ) ); ?>"><?php echo rk_icon( 'chevron-right' ); // phpcs:ignore ?></button>
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <section class="cats" id="catalog">
   <div class="wrap cat-grid">

@@ -101,23 +101,8 @@ function rk_defaults() {
 		'heli_b2_alt'      => 'Складський комплекс та техніка компанії ROKLA24',
 		'heli_video_alt'   => 'Відео: складська техніка HELI — ROKLA24',
 
-		// Assortment strip.
+		// Assortment slider: the title; the categories come from the catalog.
 		'as_title'         => 'Асортимент складської техніки HELI',
-		'as_1_title'       => 'Тягачі з ДВЗ',
-		'as_1_url'         => '/katalog/tyagachi/',
-		'as_1_img'         => 'img:as1.jpg',
-		'as_2_title'       => 'Великовантажні навантажувачі',
-		'as_2_url'         => '/katalog/navantazhuvachi/',
-		'as_2_img'         => 'img:as2.jpg',
-		'as_3_title'       => 'Контейнеровози',
-		'as_3_url'         => '/katalog/konteynerovozy/',
-		'as_3_img'         => 'img:as3.jpg',
-		'as_4_title'       => 'Мобільні вантажні рампи для навантажувачів',
-		'as_4_url'         => '/katalog/rampy/',
-		'as_4_img'         => 'img:as4.jpg',
-		'as_5_title'       => 'Техніка HELI в наявності',
-		'as_5_url'         => '/katalog/v-nayavnosti/',
-		'as_5_img'         => 'img:as5.jpg',
 
 		// Category tiles (2 big + 3 small).
 		'cat_more'         => 'Читати далі',
@@ -287,11 +272,6 @@ function rk_defaults_ru() {
 		'heli_video_alt'   => 'Видео: складская техника HELI — ROKLA24',
 
 		'as_title'         => 'Ассортимент складской техники HELI',
-		'as_1_title'       => 'Тягачи с ДВС',
-		'as_2_title'       => 'Большегрузные погрузчики',
-		'as_3_title'       => 'Контейнеровозы',
-		'as_4_title'       => 'Мобильные грузовые рампы для погрузчиков',
-		'as_5_title'       => 'Техника HELI в наличии',
 
 		'cat_more'         => 'Читать дальше',
 		'cat_hover'        => 'Перейти в каталог',

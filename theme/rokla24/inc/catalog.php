@@ -105,15 +105,22 @@ function rk_item_seo( $post, $what ) {
 	return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $desc ) ), 25, '…' );
 }
 
-/** Picture ALT in the current language. */
+/**
+ * Picture ALT in the current language (Media Library: «Альтернативний текст» — UA, «ALT (RU)» — RU).
+ * On the Russian version an empty RU ALT gives the fallback (it is in the page language), only then the UA one.
+ */
 function rk_alt( $id, $fallback = '' ) {
-	$alt = '';
+	$id = (int) $id;
 	if ( 'ru' === rk_lang() ) {
-		$alt = (string) get_post_meta( $id, '_rk_alt_ru', true );
+		$alt = $id ? trim( (string) get_post_meta( $id, '_rk_alt_ru', true ) ) : '';
+		if ( '' !== $alt ) {
+			return $alt;
+		}
+		if ( '' !== $fallback ) {
+			return $fallback;
+		}
 	}
-	if ( '' === $alt ) {
-		$alt = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
-	}
+	$alt = $id ? trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ) : '';
 	return '' !== $alt ? $alt : $fallback;
 }
 

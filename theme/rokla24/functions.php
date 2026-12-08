@@ -22,6 +22,7 @@ require RK_DIR . '/inc/item-admin.php';
 require RK_DIR . '/inc/category.php';
 require RK_DIR . '/inc/catalog-seed.php';
 require RK_DIR . '/inc/category-seed.php';
+require RK_DIR . '/inc/seed-0812.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
