@@ -73,8 +73,8 @@ function rk_customizer_map() {
 			array(
 				'news_title'    => array( 'text', 'Заголовок новинок (самі новинки — товари каталогу з позначкою «Показувати в Новинках»)' ),
 				'news_buy'      => array( 'text', 'Новинки: кнопка «Купити»' ),
-				'why_title'     => array( 'text', 'Заголовок «Чому HELI»' ),
-				'clients_title' => array( 'text', 'Заголовок клієнтів' ),
+				'why_title'     => array( 'text', 'Заголовок «Чому ROKLA24»' ),
+				'clients_title' => array( 'text', 'Заголовок клієнтів (логотипи — Зовнішній вигляд → Клієнти на головній)' ),
 				'reviews_title' => array( 'text', 'Заголовок відгуків (самі відгуки — меню «Відгуки»)' ),
 			),
 		),
@@ -153,11 +153,9 @@ function rk_customizer_map() {
 		$m['rk_cats'][1][ "cat_{$i}_img" ]   = array( 'image', "Плитка {$i}: картинка" );
 	}
 	for ( $i = 1; $i <= 8; $i++ ) {
-		$m['rk_why'][1][ "why_{$i}" ] = array( 'textarea', "Чому HELI: пункт {$i}" );
+		$m['rk_why'][1][ "why_{$i}" ] = array( 'textarea', "Чому ROKLA24: пункт {$i}" . ( $i <= 4 ? ' (ліва колонка)' : ' (права колонка)' ) );
 	}
 	for ( $i = 1; $i <= 5; $i++ ) {
-		$m['rk_why'][1][ "client_{$i}_img" ] = array( 'image', "Клієнт {$i}: логотип" );
-		$m['rk_why'][1][ "client_{$i}_alt" ] = array( 'text', "Клієнт {$i}: назва" );
 	}
 	for ( $i = 1; $i <= 6; $i++ ) {
 		$m['rk_nums'][1][ "num_{$i}_value" ] = array( 'text', "Цифра {$i}" );

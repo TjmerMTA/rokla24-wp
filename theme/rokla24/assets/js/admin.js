@@ -1,6 +1,6 @@
 /* ROKLA24 editors (product, category page, logos): tabs, repeaters, pictures, gallery, files, characteristic sets. */
 jQuery(function($){
-  var box=$('#rk_item_box, #rk_cat_box, #rk_trust_box');
+  var box=$('#rk_item_box, #rk_cat_box, #rk_trust_box, #rk_clients_box');
   if(!box.length) return;
 
   // Small toolbar (bold, italic, link, list) over HTML text fields

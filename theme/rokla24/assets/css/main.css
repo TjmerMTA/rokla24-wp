@@ -380,6 +380,8 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
 
 /* ---------- New products ---------- */
 .news{padding:34px 0 0}
+/* News + «Чому ROKLA24» + clients share one light-grey band (client remarks 02.12, point 7) */
+.news.grey{background:#f5f5f5}
 /* «Новинки техніки HELI» (client remarks 02.12): catalog products, 3 big cards on desktop, 2 on tablets, 1 on phones */
 .nw{position:relative;width:100%;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.07);padding:16px 18px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:box-shadow .2s,transform .2s}
 .nw:hover{box-shadow:0 12px 28px rgba(0,0,0,.13);transform:translateY(-2px)}
@@ -404,26 +406,32 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
 .nw-buy{margin-top:auto;min-width:150px;padding:11px 26px;background:var(--red);color:#fff;border:0;border-radius:0;font:500 16px/1.2 var(--sans);cursor:pointer;transition:background .2s}
 .nw-buy:hover,.nw-buy:focus-visible{background:var(--red-d)}
 .why-t{margin-top:34px}
-.why{list-style:none;margin:0 auto;padding:0 0 34px;display:grid;grid-template-columns:1fr;gap:16px 60px;max-width:980px}
+.why{list-style:none;margin:0 auto;padding:0 0 34px;display:grid;grid-template-columns:1fr;gap:16px 60px;max-width:1140px}
 .why li{position:relative;padding-left:20px;font-size:13px;line-height:1.5;color:#444}
 .why li::before{content:"";position:absolute;left:0;top:5px;width:8px;height:8px;background:var(--red)}
-.clients{padding:20px 0 30px;border-top:1px solid #e6e6e8;background:#f6f6f7}
+.clients{padding:14px 0 56px}
 .line-title{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 18px;font:800 15px/1 var(--cond);letter-spacing:.6px;text-transform:uppercase;color:var(--ink)}
 .line-title::before,.line-title::after{content:"";width:50px;height:2px;background:var(--red)}
-.logos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:980px;margin:0 auto}
-.lg{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);height:66px;display:flex;align-items:center;justify-content:center;padding:6px 14px;transition:transform .2s,box-shadow .2s}
-.lg:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.1)}
-.lg img{max-height:48px;width:auto;filter:grayscale(.15)}
+/* Client logos: equal white plates, square corners, thin frame + light shadow; 1 per screen on phones */
+.cl-car{max-width:1140px;margin:0 auto}
+.cl-car .track{gap:16px;padding:6px 2px 12px}
+.lg{width:100%;background:#fff;border:1px solid #ebebed;border-radius:0;box-shadow:0 2px 8px rgba(0,0,0,.05);height:100px;display:flex;align-items:center;justify-content:center;padding:20px;transition:box-shadow .2s,border-color .2s}
+.lg:hover{border-color:#dcdde0;box-shadow:0 8px 18px rgba(0,0,0,.09)}
+.lg a{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.lg img{max-height:60px;max-width:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
 
 /* ---------- Reviews ---------- */
-.reviews{padding:34px 0 30px}
-.rv{width:calc(80% - 8px);background:#fff;border:1px solid #e3e3e6;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:14px 14px 10px;font-size:12px;display:flex;flex-direction:column}
-.rv h3{font:500 12px/1.3 var(--sans);text-transform:uppercase;margin:0;color:var(--ink)}
-.rv .who{font-weight:500;color:#444}
-.rv .date{color:#888;margin-bottom:6px}
-.rv-text{color:#555;line-height:1.45;flex:1}
-.rv-text p{margin:0 0 6px}
-.rv img{margin-top:10px;width:100%;height:190px;object-fit:cover}
+/* Reviews (client remarks 02.12, point 8): same top / bottom padding, 3 wide cards on desktop, 2 on tablets,
+   1 per screen on phones; one type scale inside every card */
+.reviews{padding:56px 0}
+.reviews .title{margin-top:0}
+.rv{width:100%;background:#fff;border:1px solid #e3e3e6;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:22px 22px 20px;display:flex;flex-direction:column;font:400 15px/1.6 var(--sans);color:#444}
+.rv h3{font:700 16px/1.35 var(--sans);text-transform:none;margin:0 0 4px;color:var(--ink)}
+.rv .who{font:500 14px/1.4 var(--sans);color:#333}
+.rv .date{font:400 13px/1.4 var(--sans);color:#8a8d93;margin:2px 0 12px}
+.rv-text{font:400 15px/1.6 var(--sans);color:#444;flex:1}
+.rv-text p{margin:0 0 8px}
+.rv img{margin-top:14px;width:100%;height:220px;object-fit:cover}
 
 /* ---------- Numbers ---------- */
 /* «Компанія в цифрах» (client remarks 02.12): full-width photo + 70 % black, 6 columns in the 1200 container, no lines;
@@ -528,8 +536,8 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
   .rv{width:calc(50% - 8px)}
   .cat-grid{grid-template-columns:repeat(2,1fr)}
   .cat.big{grid-column:span 1}
-  .logos{grid-template-columns:repeat(3,1fr)}
-  .why{grid-template-columns:1fr 1fr}
+  .lg{width:calc(33.333% - 11px)}
+  .why{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column}
   .hero{height:460px}
   .slide h1,.slide h2{font-size:38px}
   .f-grid{grid-template-columns:1fr 1fr}
@@ -544,11 +552,11 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
   .heli-right{grid-template-rows:1fr 1fr;gap:12px}
   .as-item{width:calc(20% - 13px)}
   .nw{width:calc(33.333% - 11px)}
-  .rv{width:calc(25% - 12px)}
+  .rv{width:calc(33.333% - 11px)}
   .cat-grid{grid-template-columns:repeat(6,1fr);gap:30px 36px}
   .cat{grid-column:span 2}
   .cat.big{grid-column:span 3}
-  .logos{grid-template-columns:repeat(5,1fr)}
+  .lg{width:calc(20% - 13px)}
   .svc-grid{grid-template-columns:1fr 1fr;gap:40px}
   .f-grid{grid-template-columns:1.25fr 1fr 1fr 1fr 1.05fr;gap:0}
   .f-grid>div{padding:0 20px;border-left:1px solid #3a3b40}
@@ -589,5 +597,3 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
 .h2{font:500 26px/1.2 var(--sans);color:#242424}
 @media (min-width:960px){ .h2{font-size:32px} }
 .heli-text,.why li,.svc-text{font-size:15px;line-height:1.6}
-.rv{font-size:13px}
-.rv h3{font-size:13px}

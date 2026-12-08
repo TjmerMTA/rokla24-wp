@@ -191,18 +191,29 @@ endfor;
   <div class="clients">
     <div class="wrap">
       <h2 class="title"><?php echo esc_html( rk_mod( 'clients_title' ) ); ?></h2>
-      <div class="logos">
 <?php
-for ( $i = 1; $i <= 5; $i++ ) :
-	$src = rk_mod( "client_{$i}_img" );
-	if ( $src ) :
+$clients = rk_client_logos();
+if ( $clients ) :
+	?>
+      <div class="car cl-car" data-car data-auto="3500">
+        <button class="arr prev" aria-label="<?php echo esc_attr( rk_t( 'Назад', 'Назад' ) ); ?>"><?php echo rk_icon( 'chevron-left' ); // phpcs:ignore ?></button>
+        <div class="track">
+	<?php
+	foreach ( $clients as $cl ) :
+		$cname = 'ru' === rk_lang() && ! empty( $cl['name_ru'] ) ? $cl['name_ru'] : ( isset( $cl['name'] ) ? $cl['name'] : '' );
+		$src   = wp_get_attachment_image_url( (int) $cl['img'], 'medium' );
+		if ( ! $src ) {
+			continue;
+		}
+		$alt  = rk_alt( (int) $cl['img'], rk_t( 'Логотип клієнта ', 'Логотип клиента ' ) . $cname . ' — ' . rk_t( 'партнер ROKLA24', 'партнер ROKLA24' ) );
+		$logo = '<img src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy">';
 		?>
-        <div class="lg"><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( rk_mod( "client_{$i}_alt" ) ); ?>" loading="lazy"></div>
-		<?php
-	endif;
-endfor;
-?>
+          <div class="lg"><?php echo ! empty( $cl['link'] ) ? '<a href="' . esc_url( rk_href( $cl['link'] ) ) . '" target="_blank" rel="noopener">' . $logo . '</a>' : $logo; // phpcs:ignore ?></div>
+	<?php endforeach; ?>
+        </div>
+        <button class="arr next" aria-label="<?php echo esc_attr( rk_t( 'Далі', 'Далее' ) ); ?>"><?php echo rk_icon( 'chevron-right' ); // phpcs:ignore ?></button>
       </div>
+<?php endif; ?>
     </div>
   </div>
 </section>
@@ -223,20 +234,23 @@ if ( $reviews ) :
 <section class="reviews">
   <div class="wrap">
     <h2 class="title"><?php echo esc_html( rk_mod( 'reviews_title' ) ); ?></h2>
-    <div class="car" data-car>
+    <div class="car rv-car" data-car>
       <button class="arr prev" aria-label="<?php echo esc_attr( rk_t( 'Назад', 'Назад' ) ); ?>"><?php echo rk_icon( 'chevron-left' ); // phpcs:ignore ?></button>
       <div class="track">
 	<?php
 	foreach ( $reviews as $r ) :
-		$img = get_the_post_thumbnail_url( $r, 'full' );
+		$tid    = (int) get_post_thumbnail_id( $r );
+		$img    = $tid ? wp_get_attachment_image_url( $tid, 'medium_large' ) : '';
+		$rname  = rk_ptitle( $r );
+		$person = 'ru' === rk_lang() && rk_meta( $r->ID, 'person_ru' ) ? rk_meta( $r->ID, 'person_ru' ) : rk_meta( $r->ID, 'person' );
 		?>
-        <div class="rv">
-          <h3><?php echo esc_html( rk_ptitle( $r ) ); ?></h3>
-          <div class="who"><?php echo esc_html( rk_meta( $r->ID, 'person' ) ); ?></div>
+        <article class="rv">
+          <h3><?php echo esc_html( $rname ); ?></h3>
+		<?php if ( $person ) : ?><div class="who"><?php echo esc_html( $person ); ?></div><?php endif; ?>
           <div class="date"><?php echo esc_html( rk_meta( $r->ID, 'date' ) ); ?></div>
           <div class="rv-text"><?php echo wpautop( esc_html( rk_ptext( $r ) ) ); // phpcs:ignore ?></div>
-		<?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy"><?php endif; ?>
-        </div>
+		<?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( rk_alt( $tid, rk_t( 'Відгук клієнта ', 'Отзыв клиента ' ) . $rname . rk_t( ' про складську техніку ROKLA24', ' о складской технике ROKLA24' ) ) ); ?>" loading="lazy"><?php endif; ?>
+        </article>
 	<?php endforeach; ?>
       </div>
       <button class="arr next" aria-label="<?php echo esc_attr( rk_t( 'Далі', 'Далее' ) ); ?>"><?php echo rk_icon( 'chevron-right' ); // phpcs:ignore ?></button>

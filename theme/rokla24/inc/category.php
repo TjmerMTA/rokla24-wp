@@ -336,7 +336,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$screen = get_current_screen();
 	$ok     = $screen && (
 		( 'rk_cat' === $screen->taxonomy && in_array( $hook, array( 'term.php', 'edit-tags.php' ), true ) ) ||
-		'rk_item_page_rk-trust' === $screen->id
+		in_array( $screen->id, array( 'rk_item_page_rk-trust', 'appearance_page_rk-clients' ), true )
 	);
 	if ( ! $ok ) {
 		return;
@@ -695,34 +695,60 @@ add_action( 'admin_menu', function () {
 } );
 
 function rk_trust_page() {
-	if ( isset( $_POST['rk_trust_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['rk_trust_nonce'] ) ), 'rk_trust' ) && current_user_can( 'manage_categories' ) ) {
+	rk_logos_page( 'rk_trust', 'trust', 'Нам довіряють', 'Логотипи клієнтів на сторінках категорій (каруселлю в один ряд). Порядок — перетягуванням. ALT логотипа українською і російською — кнопка «ALT».' );
+}
+
+/* ---------- Logos «Наші постійні клієнти» on the home page (client remarks 02.12, point 7) ---------- */
+
+/** Rows [ img, name, name_ru, link ] of the home carousel. */
+function rk_client_logos() {
+	$l = get_option( 'rk_clients', array() );
+	return is_array( $l ) ? $l : array();
+}
+
+add_action( 'admin_menu', function () {
+	add_theme_page( 'Клієнти на головній', 'Клієнти на головній', 'edit_theme_options', 'rk-clients', 'rk_clients_page' );
+} );
+
+function rk_clients_page() {
+	rk_logos_page( 'rk_clients', 'clients', 'Наші постійні клієнти (головна)', 'Логотипи каруселі «Наші постійні клієнти» на головній: додавайте, міняйте, видаляйте рядки, порядок — перетягуванням. ALT логотипа (UA і RU) — кнопка «ALT» біля картинки; якщо ALT порожній, на сайті буде «Логотип клієнта <назва> — партнер ROKLA24». Логотип бажано PNG / WebP на білому або прозорому фоні.', true );
+}
+
+/** One admin page with a sortable list of logos saved in option $opt. */
+function rk_logos_page( $opt, $name, $title, $intro, $ru = false ) {
+	$cap = 'rk_clients' === $opt ? 'edit_theme_options' : 'manage_categories';
+	if ( isset( $_POST[ $opt . '_nonce' ] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $opt . '_nonce' ] ) ), $opt ) && current_user_can( $cap ) ) {
 		$out = array();
-		$in  = isset( $_POST['rk']['trust'] ) ? (array) wp_unslash( $_POST['rk']['trust'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below.
+		$in  = isset( $_POST['rk'][ $name ] ) ? (array) wp_unslash( $_POST['rk'][ $name ] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below.
 		foreach ( $in as $r ) {
 			$img = isset( $r['img'] ) ? absint( $r['img'] ) : 0;
 			if ( $img ) {
-				$out[] = array(
+				$row = array(
 					'img'  => $img,
 					'name' => isset( $r['name'] ) ? sanitize_text_field( $r['name'] ) : '',
 					'link' => isset( $r['link'] ) ? rk_sanitize_link( $r['link'] ) : '',
 				);
+				if ( $ru ) {
+					$row['name_ru'] = isset( $r['name_ru'] ) ? sanitize_text_field( $r['name_ru'] ) : '';
+				}
+				$out[] = $row;
 			}
 		}
-		update_option( 'rk_trust', $out, false );
+		update_option( $opt, $out, false );
 		echo '<div class="notice notice-success"><p>Збережено.</p></div>';
 	}
-	echo '<div class="wrap"><h1>Нам довіряють</h1><p>Логотипи клієнтів на сторінках категорій (каруселлю в один ряд). Порядок — перетягуванням. ALT логотипа українською і російською — кнопка «ALT».</p><form method="post"><div id="rk_trust_box" class="rk-box">';
-	wp_nonce_field( 'rk_trust', 'rk_trust_nonce' );
-	rk_repeater(
-		'trust',
-		array(
-			'img'  => array( 'Логотип', 'img' ),
-			'name' => array( 'Назва компанії', 'in' ),
-			'link' => array( 'Посилання (необов’язково)', 'in' ),
-		),
-		rk_trust_logos(),
-		'+ Логотип'
+	$rows = get_option( $opt, array() );
+	$cols = array(
+		'img'  => array( 'Логотип', 'img' ),
+		'name' => array( 'Назва компанії', 'in' ),
 	);
+	if ( $ru ) {
+		$cols['name_ru'] = array( 'Назва (RU, порожньо — як UA)', 'in' );
+	}
+	$cols['link'] = array( 'Посилання (необов’язково)', 'in' );
+	echo '<div class="wrap"><h1>' . esc_html( $title ) . '</h1><p>' . esc_html( $intro ) . '</p><form method="post"><div id="rk_' . esc_attr( $name ) . '_box" class="rk-box">';
+	wp_nonce_field( $opt, $opt . '_nonce' );
+	rk_repeater( $name, $cols, is_array( $rows ) ? $rows : array(), '+ Логотип' );
 	echo '</div>';
 	submit_button( 'Зберегти' );
 	echo '</form></div>';
