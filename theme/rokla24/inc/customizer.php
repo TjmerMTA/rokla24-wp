@@ -91,6 +91,7 @@ function rk_customizer_map() {
 			array(
 				'svc_title'  => array( 'text', 'Заголовок' ),
 				'svc_img'    => array( 'image', 'Банер: картинка' ),
+				'svc_alt'    => array( 'text', 'Банер: ALT картинки' ),
 				'svc_banner' => array( 'textarea', 'Банер: текст' ),
 				'svc_btn'    => array( 'text', 'Банер: кнопка' ),
 				'svc_url'    => array( 'url', 'Банер: посилання' ),

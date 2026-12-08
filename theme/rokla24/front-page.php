@@ -282,7 +282,7 @@ for ( $i = 1; $i <= 6; $i++ ) :
     <div>
       <h2 class="h2"><?php echo esc_html( rk_mod( 'svc_title' ) ); ?></h2>
       <a class="svc-banner" href="<?php echo esc_url( rk_href( rk_mod( 'svc_url' ) ) ); ?>">
-        <img src="<?php echo esc_url( rk_mod( 'svc_img' ) ); ?>" alt="" loading="lazy">
+        <img src="<?php echo esc_url( rk_mod( 'svc_img' ) ); ?>" alt="<?php echo esc_attr( rk_mod( 'svc_alt' ) ); ?>" loading="lazy">
         <span class="b-txt"><b><?php echo rk_br( rk_mod( 'svc_banner' ) ); // phpcs:ignore ?></b><span class="btn-line"><?php echo esc_html( rk_mod( 'svc_btn' ) ); ?></span></span>
       </a>
       <div class="svc-text"><?php echo wpautop( esc_html( rk_mod( 'svc_text' ) ) ); // phpcs:ignore ?></div>

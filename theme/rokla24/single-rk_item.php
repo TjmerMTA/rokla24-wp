@@ -143,7 +143,7 @@ $tel = preg_replace( '/[^0-9+]/', '', rk_mod( 'card_phone' ) );
 	<?php if ( count( $gal ) > 1 ) : ?>
           <div class="g-thumbs">
 		<?php foreach ( $gal as $k => $id ) : ?>
-            <button class="g-th<?php echo 0 === $k ? ' on' : ''; ?>" data-full="<?php echo esc_url( wp_get_attachment_image_url( $id, 'full' ) ); ?>" data-alt="<?php echo esc_attr( rk_alt( $id, $name ) ); ?>" aria-label="<?php echo esc_attr( rk_t( 'Фото', 'Фото' ) . ' ' . ( $k + 1 ) ); ?>"><img src="<?php echo esc_url( wp_get_attachment_image_url( $id, 'medium' ) ); ?>" alt="" loading="lazy"></button>
+            <button class="g-th<?php echo 0 === $k ? ' on' : ''; ?>" data-full="<?php echo esc_url( wp_get_attachment_image_url( $id, 'full' ) ); ?>" data-alt="<?php echo esc_attr( rk_alt( $id, $name ) ); ?>" aria-label="<?php echo esc_attr( rk_t( 'Фото', 'Фото' ) . ' ' . ( $k + 1 ) ); ?>"><img src="<?php echo esc_url( wp_get_attachment_image_url( $id, 'medium' ) ); ?>" alt="<?php echo esc_attr( rk_alt( $id, $name ) . ' — ' . rk_t( 'фото', 'фото' ) . ' ' . ( $k + 1 ) ); ?>" loading="lazy"></button>
 		<?php endforeach; ?>
           </div>
 	<?php endif; ?>
@@ -244,7 +244,7 @@ $tel = preg_replace( '/[^0-9+]/', '', rk_mod( 'card_phone' ) );
 	<?php if ( $videos ) : ?>
           <div class="tab-pane<?php echo $first ? ' on' : ''; ?>" data-pane="video" role="tabpanel">
 		<?php foreach ( $videos as $v ) : ?>
-            <button class="yt" data-yt="<?php echo esc_attr( $v ); ?>" aria-label="<?php echo esc_attr( rk_t( 'Дивитися відео', 'Смотреть видео' ) ); ?>"><img src="https://i.ytimg.com/vi/<?php echo esc_attr( $v ); ?>/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 68 48" width="60" height="42"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4A8.5 8.5 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></button>
+            <button class="yt" data-yt="<?php echo esc_attr( $v ); ?>" aria-label="<?php echo esc_attr( rk_t( 'Дивитися відео', 'Смотреть видео' ) ); ?>"><img src="https://i.ytimg.com/vi/<?php echo esc_attr( $v ); ?>/hqdefault.jpg" alt="<?php echo esc_attr( rk_t( 'Відео: ', 'Видео: ' ) . $name ); ?>" loading="lazy"><span class="play"><svg viewBox="0 0 68 48" width="60" height="42"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4A8.5 8.5 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></button>
 		<?php endforeach; ?>
           </div>
 		<?php $first = false; ?>
@@ -318,7 +318,7 @@ $tel = preg_replace( '/[^0-9+]/', '', rk_mod( 'card_phone' ) );
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-x" aria-label="<?php echo esc_attr( rk_t( 'Закрити', 'Закрыть' ) ); ?>"><?php echo rk_icon( 'x' ); // phpcs:ignore ?></button>
   <button class="lb-prev" aria-label="<?php echo esc_attr( rk_t( 'Попереднє фото', 'Предыдущее фото' ) ); ?>"><?php echo rk_icon( 'chevron-left' ); // phpcs:ignore ?></button>
-  <img alt="">
+  <img alt="<?php echo esc_attr( $name ); ?>">
   <button class="lb-next" aria-label="<?php echo esc_attr( rk_t( 'Наступне фото', 'Следующее фото' ) ); ?>"><?php echo rk_icon( 'chevron-right' ); // phpcs:ignore ?></button>
 </div>
 <?php
