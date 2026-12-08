@@ -22,7 +22,7 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
 .h2{font:700 24px/1.2 var(--sans);color:var(--ink);margin:0 0 18px}
 .btn-red{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:500;padding:10px 22px;transition:background .2s}
 .btn-red:hover{background:var(--red-d)}
-.btn-line{display:inline-block;border:1px solid rgba(255,255,255,.85);color:#fff;padding:6px 14px;font-size:14px;transition:background .2s,color .2s}
+.btn-line{display:inline-block;border:1px solid #fff;background:transparent;color:#fff;padding:7px 16px;font-size:14px;font-weight:500;transition:background .3s,border-color .3s,color .3s}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
@@ -321,21 +321,22 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
 
 /* ---------- HELI block ---------- */
 .heli{padding:30px 0 38px}
-.heli-grid{display:grid;gap:18px}
+.heli-grid{display:grid;gap:22px}
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
 .yt img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .2s,transform .4s}
 .yt:hover img{opacity:1;transform:scale(1.02)}
 .yt .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .heli-text{font-size:13px;line-height:1.6;margin:14px 0 0;color:#444}
-.heli-right{display:grid;gap:10px}
+.heli-right{display:grid;gap:22px}
 .banner,.svc-banner{position:relative;display:block;overflow:hidden;background:#222;color:#fff}
-.banner img{width:100%;height:220px;object-fit:cover;transition:transform .5s}
+.banner img{width:100%;height:auto;aspect-ratio:800/380;object-fit:cover;transition:transform .5s}
 .banner:hover img,.svc-banner:hover img{transform:scale(1.04)}
-.banner::after,.svc-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,.15) 60%,rgba(0,0,0,0))}
+.banner::after,.svc-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.12) 100%)}
 .b-txt{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.b-txt b{font:700 19px/1.25 var(--sans);text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.banner:hover .btn-line,.svc-banner:hover .btn-line{background:#fff;color:var(--ink)}
+.b-txt b,.b-txt h3{margin:0;font:700 19px/1.25 var(--sans);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+/* Banner buttons (client remarks 02.12): transparent with a white frame, fill with the brand red on hover */
+.banner:hover .btn-line,.svc-banner:hover .btn-line,.btn-line:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
 
 /* ---------- Carousels ---------- */
 .car{position:relative}
@@ -523,7 +524,7 @@ i[data-lucide],svg.lucide{width:1em;height:1em;flex:none}
   .car{padding:0 4px}
   .heli-grid{grid-template-columns:1fr 1fr;gap:20px}
   .banner img{height:100%;min-height:208px;aspect-ratio:auto}
-  .heli-right{grid-template-rows:1fr 1fr}
+  .heli-right{grid-template-rows:1fr 1fr;gap:12px}
   .as-item{width:calc(20% - 13px)}
   .card{width:calc(25% - 12px)}
   .rv{width:calc(25% - 12px)}

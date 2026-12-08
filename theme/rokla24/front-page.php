@@ -69,7 +69,7 @@ endfor;
       <div class="heli-left">
 <?php if ( $video ) : ?>
         <button class="yt" data-yt="<?php echo esc_attr( $video ); ?>" aria-label="<?php echo esc_attr( rk_t( 'Дивитися відео', 'Смотреть видео' ) ); ?>">
-          <img src="https://i.ytimg.com/vi/<?php echo esc_attr( $video ); ?>/hqdefault.jpg" alt="" loading="lazy">
+          <img src="https://i.ytimg.com/vi/<?php echo esc_attr( $video ); ?>/hqdefault.jpg" alt="<?php echo esc_attr( rk_mod( 'heli_video_alt' ) ); ?>" loading="lazy">
           <span class="play"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4A8.5 8.5 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span>
         </button>
 <?php endif; ?>
@@ -78,8 +78,8 @@ endfor;
       <div class="heli-right">
 <?php foreach ( array( 'b1', 'b2' ) as $b ) : ?>
         <a class="banner" href="<?php echo esc_url( rk_href( rk_mod( "heli_{$b}_url" ) ) ); ?>">
-          <img src="<?php echo esc_url( rk_mod( "heli_{$b}_img" ) ); ?>" alt="" loading="lazy">
-          <span class="b-txt"><b><?php echo esc_html( rk_mod( "heli_{$b}_title" ) ); ?></b><span class="btn-line"><?php echo esc_html( rk_mod( "heli_{$b}_btn" ) ); ?></span></span>
+          <img src="<?php echo esc_url( rk_mod( "heli_{$b}_img" ) ); ?>" alt="<?php echo esc_attr( rk_mod( "heli_{$b}_alt" ) ); ?>" width="800" height="380" loading="lazy">
+          <span class="b-txt"><h3><?php echo esc_html( rk_mod( "heli_{$b}_title" ) ); ?></h3><span class="btn-line"><?php echo esc_html( rk_mod( "heli_{$b}_btn" ) ); ?></span></span>
         </a>
 <?php endforeach; ?>
       </div>
