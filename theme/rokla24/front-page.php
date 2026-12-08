@@ -33,7 +33,7 @@ for ( $i = 1; $i <= 5; $i++ ) :
 	$img = rk_mod( "hero_{$i}_img" );
 	?>
   <div class="slide<?php echo 0 === $n ? ' on' : ''; ?>" role="group" aria-label="<?php echo esc_attr( ( $n + 1 ) ); ?>">
-    <img class="bg" src="<?php echo esc_url( $img ); ?>" alt=""<?php echo 0 === $n ? ' fetchpriority="high"' : ' loading="lazy"'; ?>>
+    <img class="bg" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( '' !== trim( rk_mod( "hero_{$i}_alt" ) ) ? rk_mod( "hero_{$i}_alt" ) : wp_strip_all_tags( $title ) ); ?>" width="1856" height="576"<?php echo 0 === $n ? ' fetchpriority="high"' : ' loading="lazy"'; ?>>
     <div class="wrap txt">
       <?php echo 0 === $n ? '<h1>' : '<h2>'; ?><?php echo rk_br( $title ); // phpcs:ignore ?><?php echo 0 === $n ? '</h1>' : '</h2>'; ?>
       <p><?php echo esc_html( rk_mod( "hero_{$i}_text" ) ); ?></p>

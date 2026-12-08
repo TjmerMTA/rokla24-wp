@@ -128,7 +128,8 @@ function rk_customizer_map() {
 		$m['rk_hero'][1][ "hero_{$i}_text" ]  = array( 'textarea', "Слайд {$i}: текст" );
 		$m['rk_hero'][1][ "hero_{$i}_btn" ]   = array( 'text', "Слайд {$i}: кнопка" );
 		$m['rk_hero'][1][ "hero_{$i}_url" ]   = array( 'url', "Слайд {$i}: посилання" );
-		$m['rk_hero'][1][ "hero_{$i}_img" ]   = array( 'image', "Слайд {$i}: картинка (1920×660)" );
+		$m['rk_hero'][1][ "hero_{$i}_img" ]   = array( 'image', "Слайд {$i}: картинка (1856×576, WebP)" );
+		$m['rk_hero'][1][ "hero_{$i}_alt" ]   = array( 'text', "Слайд {$i}: ALT картинки" );
 	}
 	for ( $i = 1; $i <= 4; $i++ ) {
 		$m['rk_features'][1][ "feat_{$i}_title" ] = array( 'text', "Плитка {$i}: заголовок" );
