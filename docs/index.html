@@ -17,7 +17,9 @@
   // Real WordPress (PHP compiled to WebAssembly) runs in the visitor's browser via WordPress Playground.
   // The theme archive sits next to this page, so the demo works on any address it is published at.
   var here = new URL('.', location.href).href;
-  var landing = new URLSearchParams(location.search).get('page') || '/';
+  // ?page=/ru/ opens any address; ?lang=ru alone opens the Russian home page.
+  var q = new URLSearchParams(location.search);
+  var landing = q.get('page') || (q.get('lang') === 'ru' ? '/ru/' : '/');
   if (landing.charAt(0) !== '/') landing = '/';
   var blueprint = {
     landingPage: landing,
@@ -27,7 +29,7 @@
     siteOptions: { blogname: "ROKLA24", blogdescription: "Складська техніка та рішення для складу", timezone_string: 'Europe/Kyiv', permalink_structure: '/%postname%/' },
     steps: [
       { step: 'setSiteLanguage', language: 'uk' },
-      { step: 'installTheme', themeData: { resource: 'url', url: here + 'rokla24.zip?v=5' }, options: { activate: true } }
+      { step: 'installTheme', themeData: { resource: 'url', url: here + 'rokla24.zip?v=6' }, options: { activate: true } }
     ]
   };
   document.getElementById('wp').src =
